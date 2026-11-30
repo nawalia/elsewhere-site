@@ -52,6 +52,26 @@
       that loops back into the phone, so no Mac is involved.</p>
     </details>
     <details>
+      <summary>Installing asks for my Apple ID. Isn't Elsewhere privacy first?</summary>
+      <p>It is, and here is exactly what happens. Apple only lets an app from outside the App Store
+      run if it is signed by an Apple ID. With a free Apple ID, that has to be yours, so the
+      installer asks for it on your Mac and sends it straight to Apple, the same way Xcode signs in.
+      It never reaches us: we never see, store or log your Apple ID or password, and the password is
+      not saved anywhere. The signing certificate Apple makes stays in your Mac's Keychain.</p>
+      <p>One more thing, so nothing is hidden: Apple's sign-in also wants a device stamp that only Apple
+      software can make, so the installer gets one from a public helper (ani.iloader.app). That helper
+      never sees your Apple ID or password.</p>
+      <p>Prefer to keep your main Apple ID out of it? Make a free second Apple ID just for this; it
+      works the same. Once Elsewhere has its paid developer account, you will be able to install from
+      Safari with no Apple ID at all.</p>
+    </details>
+    <details>
+      <summary>What if phone-only setup breaks after an iOS update?</summary>
+      <p>Then you can fall back to a Mac: plug the iPhone in with a cable and set the location from the
+      Mac, while phone-only setup gets fixed. Today that is one Terminal command, and Contact Nims walks
+      you through it. A Mac app for it is coming, and Windows after that.</p>
+    </details>
+    <details>
       <summary>Is this a jailbreak?</summary>
       <p>No. Nothing is unlocked, patched or installed into iOS. You turn on a switch Apple put in
       Settings, and you can turn it off again whenever you want.</p>
