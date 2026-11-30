@@ -48,13 +48,14 @@
         <h3>Elsewhere Installer for Mac</h3>
         <p>Apple silicon Macs. 12 MB disk image with one app, Install Elsewhere: no Terminal. It signs Elsewhere with your own Apple ID (a free one works) and puts it on your iPhone over the cable. Your password goes only to Apple and is never saved.</p>
         <a class="btn blue" href="/download/Elsewhere-Installer-mac.dmg" download>Download for Mac <span class="arrow">&darr;</span></a>
-        <p class="checksum">Version 0.2.0 beta, 30 November 2026<br>SHA-256 <code>6879107e9896e1864ef2ea376615b51069ccccb685036b812d0150d42daa4b35</code></p>
+        <p class="checksum">Version 0.2.0 beta, 30 November 2026<br>SHA-256 <code>563a41e41e20c14363071ff0895fed25cccedb684ffe9c4d3e6ed0cda87a8c60</code></p>
       </div>
       <ol>
-        <li>Open the downloaded disk image and open <b>Install Elsewhere</b>. The first time, macOS says it can't check the app: open System Settings, Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</li>
+        <li>Open the download and drag <b>Install Elsewhere</b> into Applications. Open it from Applications. The first time, macOS says it can't check the app: open System Settings, Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</li>
         <li>Plug in your iPhone, unlock it, tap Trust.</li>
         <li>Type your Apple ID, password and the code Apple sends, in the installer's window.</li>
-        <li>On the iPhone: Settings, General, VPN &amp; Device Management, trust your Apple ID.</li>
+        <li>If Developer Mode is off, the window shows you how to turn it on and waits while the iPhone restarts. It then pairs Elsewhere with your iPhone by itself: no file to move.</li>
+        <li>If the window asks you to: on the iPhone, Settings, General, VPN &amp; Device Management, trust your Apple ID.</li>
         <li>Get the free <a href="https://apps.apple.com/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store; Elsewhere uses it to reach your iPhone's location service.</li>
         <li>Open Elsewhere and follow Setup.</li>
       </ol>
@@ -84,7 +85,7 @@
     <h2>Pairing, two ways.</h2>
     <div class="cards">
       <div class="card"><p class="label"><b>iOS 27 and later</b></p><h3>On the iPhone itself</h3><p>Settings, Privacy &amp; Security, Developer Mode, "Pair with Elsewhere", type the code Elsewhere shows. No computer.</p></div>
-      <div class="card"><p class="label"><b>iOS 17 to 26</b></p><h3>One time, from a Mac</h3><p>These versions can't pair with themselves. Pair once on a Mac with the installer above (it includes the pairing tool), then open the pairing file in Elsewhere's Setup. After that the Mac is never needed.</p></div>
+      <div class="card"><p class="label"><b>iOS 17 to 26</b></p><h3>One time, from a Mac</h3><p>These versions can't pair with themselves, so the installer above does it for them over the cable and hands the pairing to Elsewhere. Nothing to copy or import. After that the Mac is only needed to renew.</p></div>
     </div>
     <p class="fine">Check yours in Settings, General, About, iOS Version. Elsewhere needs iOS 17.4 or later.</p>
   </div>
