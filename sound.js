@@ -1,5 +1,7 @@
 // Background music: quiet, looping, a switch and a volume slider. Browsers only allow sound after
-// the visitor touches the page, so it starts on the first tap, click or key, never on load.
+// the visitor touches the page. On a computer it starts on the first click or key, never on load.
+// On a phone it starts only when the Music pill is tapped (user, 30 Nov: "the website stopped music
+// playing on my phone just to play its own music"), and it asks to mix with the phone's own audio.
 // It plays through Web Audio so the volume and the fades also work on iPhones (Safari ignores a
 // page's volume setting on a plain audio element). Choices stay in this browser (no cookies).
 (() => {
@@ -7,7 +9,10 @@
   const VOL = "elsewhere-music-volume";   // 0-100, from the slider
   const AT = "elsewhere-music-at";        // where it was, so the next page carries on
   const LOUDEST = 0.6;                    // the slider's top, as a gain: it's background music
-  let wanted = localStorage.getItem(KEY) !== "off";
+  const phone = matchMedia("(pointer: coarse)").matches;
+  let wanted = phone ? localStorage.getItem(KEY) === "on" : localStorage.getItem(KEY) !== "off";
+  // Safari 16.4+: "ambient" plays alongside other apps' audio instead of stopping it.
+  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) { /* older browsers */ }
   let level = Number(localStorage.getItem(VOL) ?? 60);
   if (!(level >= 0 && level <= 100)) level = 60;
   let held = false;                        // a video or the checkout has the sound
