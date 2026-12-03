@@ -307,15 +307,16 @@
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ path: (location.pathname + source()).slice(0, 200), referrer }),
     }).catch(() => {});
+    window.elsewhereCount = (path) => fetch("https://btatbozstmkrfsfphriy.supabase.co/rest/v1/page_views", {
+      method: "POST", keepalive: true,
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ path: (path + source()).slice(0, 200), referrer }),
+    }).catch(() => {});
     // Downloads count as their own event, so visits and downloads can be compared per source.
     for (const a of document.querySelectorAll('a[href$=".zip"], a[href$=".dmg"]')) {
-      a.addEventListener("click", () => {
-        fetch("https://btatbozstmkrfsfphriy.supabase.co/rest/v1/page_views", {
-          method: "POST", keepalive: true,
-          headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify({ path: ("/event/download-mac" + source()).slice(0, 200), referrer }),
-        }).catch(() => {});
-      });
+      // Elsewhere for Mac and the plain installer are counted apart (both start "/event/download").
+      const which = a.getAttribute("href").includes("Elsewhere-for-Mac") ? "/event/download-mac-app" : "/event/download-mac";
+      a.addEventListener("click", () => window.elsewhereCount(which));
     }
     // Video plays: once per video per visit, e.g. /event/play-how-it-works.
     for (const v of document.querySelectorAll("video")) {
@@ -429,6 +430,74 @@
       for (const o of box.querySelectorAll("button")) o.classList.toggle("on", o === b);
       const [lat, lon] = b.dataset.ll.split(",").map(Number);
       if (window.elsewhereDemo) window.elsewhereDemo.goTo(lat, lon, b.dataset.name);
+    });
+  }
+})();
+
+// "Install" anywhere on the site opens the three ways to get Elsewhere, so nobody lands on a
+// download that doesn't fit them (Nimit, 3 Dec: "three options, on your phone itself, the mac app,
+// and the mac installer for iphone only"). On the Install page itself it just scrolls to them.
+(() => {
+  const links = [...document.querySelectorAll('a[href="/install"]')].filter((a) => !a.closest(".chooser"));
+  if (!links.length) return;
+  const onInstallPage = /^\/install(\.html)?\/?$/.test(location.pathname);
+  let sheet;
+  const build = () => {
+    sheet = document.createElement("div");
+    sheet.className = "chooser";
+    sheet.hidden = true;
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-label", "Ways to get Elsewhere");
+    sheet.innerHTML = `
+      <div class="sheet">
+        <div class="top"><h2>How do you want to get it?</h2><button class="close" type="button">Close</button></div>
+        <div class="choices">
+          <div class="choice">
+            <p class="label"><b>No Mac</b> &nbsp;/&nbsp; soon</p>
+            <h3>On your iPhone</h3>
+            <p>Straight from Safari, no computer. Join the list to hear the day it works.</p>
+            <a class="btn ghost" href="/install#join">Join the list</a>
+          </div>
+          <div class="choice best">
+            <p class="label"><b>Mac</b> &nbsp;/&nbsp; recommended</p>
+            <h3>Elsewhere for Mac</h3>
+            <p>Installs it on your iPhone, renews it in one click, and sets the location from your Mac.</p>
+            <a class="btn blue" href="/download/Elsewhere-for-Mac.dmg" download data-count="/event/download-mac-app">Download</a>
+          </div>
+          <div class="choice">
+            <p class="label"><b>Mac</b> &nbsp;/&nbsp; iPhone only</p>
+            <h3>Install Elsewhere</h3>
+            <p>Just the installer: puts Elsewhere on your iPhone over the cable.</p>
+            <a class="btn ghost" href="/download/Elsewhere-Installer-mac.dmg" download data-count="/event/download-mac">Download</a>
+          </div>
+        </div>
+        <p class="more"><a href="/install">The full install guide</a> &nbsp;/&nbsp; Apple silicon Macs</p>
+      </div>`;
+    document.body.appendChild(sheet);
+    const close = () => { sheet.hidden = true; document.body.style.overflow = ""; };
+    sheet.querySelector(".close").addEventListener("click", close);
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) close(); });
+    for (const a of sheet.querySelectorAll("a")) {
+      a.addEventListener("click", () => {
+        if (a.dataset.count && window.elsewhereCount) window.elsewhereCount(a.dataset.count);
+        if (!a.hasAttribute("download")) close();
+      });
+    }
+  };
+  for (const a of links) {
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (onInstallPage) {
+        document.getElementById("choices")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (!sheet) build();
+      sheet.hidden = false;
+      document.body.style.overflow = "hidden";
+      sheet.querySelector(".close").focus();
     });
   }
 })();
