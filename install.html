@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://btatbozstmkrfsfphriy.supabase.co https://polar.sh https://*.polar.sh; frame-src https://polar.sh https://*.polar.sh; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://elsewhere-api.elsewheres.workers.dev https://polar.sh https://*.polar.sh; frame-src https://polar.sh https://*.polar.sh; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Install Elsewhere on your iPhone</title>
@@ -210,14 +210,14 @@ document.getElementById("join").addEventListener("submit", async (event) => {
   }
   const letters = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const pick = new Uint32Array(6); crypto.getRandomValues(pick);
-  const ticket = "LS-" + [...pick].map((n) => letters[n % letters.length]).join("");
-  const key = "sb_publishable_En8uODvP57LWueV1FxlH_g_5PRa0jqw";
+  const ticket = "EW-" + [...pick].map((n) => letters[n % letters.length]).join("");
   form.querySelector("button").disabled = true;
   msg.textContent = "Adding you…";
   try {
-    const res = await fetch("https://btatbozstmkrfsfphriy.supabase.co/rest/v1/support_tickets", {
+    // Elsewhere's own backend; plain text so the browser sends no extra preflight request.
+    const res = await fetch("https://elsewhere-api.elsewheres.workers.dev/v1/tickets", {
       method: "POST",
-      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ ticket, secret: crypto.randomUUID(), email, message: "Beta list: please tell me when I can install Elsewhere." + (form.future.checked ? " Also future projects: yes." : "") }),
     });
     if (!res.ok) throw new Error(res.status);
