@@ -314,7 +314,7 @@ footer a:hover { color: var(--ink); }
 }
 
 /* ---- Depth: a faint dotted grid behind the page (after Focus Industries) ---- */
-main.after, .intro { background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.2px); background-size: 28px 28px; background-position: 14px 14px; }
+/* The dotted grid behind the page was removed 3 Dec: it read as a site template. */
 h2 { font-weight: 500; }
 h2 .soft { font-weight: 400; }
 .rule { display: flex; align-items: center; gap: 14px; font: 500 11.5px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 18px 0; }
