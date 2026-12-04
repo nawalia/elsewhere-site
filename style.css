@@ -721,16 +721,20 @@ h2 .soft { font-weight: 400; }
 .founder .quote { margin: 0; }
 .one { color: #ff2d2d; font-weight: 800; text-decoration: underline double #ff2d2d; text-underline-offset: 0.12em;
   text-decoration-thickness: 0.07em; }
-.side { margin: 8px 0 0; font-size: 15px; color: rgba(255, 236, 170, 0.55); animation: bulb 4.2s infinite; }
-@keyframes bulb { 0%, 18%, 22%, 25%, 60%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(255, 214, 120, 0.45); }
-  20%, 24%, 61%, 63% { opacity: 0.25; text-shadow: none; } }
+.side { margin: 6px 0 0; font-size: 12px; letter-spacing: 0.01em; color: rgba(255, 236, 170, 0.16); animation: bulb 7s infinite; }
+/* Mostly dark, like a bulb that's off; now and then it flickers on with a warm glow and goes dark again */
+@keyframes bulb {
+  0%, 40%, 49%, 100% { color: rgba(255, 236, 170, 0.16); text-shadow: none; }
+  42%, 44.5% { color: rgba(255, 240, 195, 0.9); text-shadow: 0 0 8px rgba(255, 210, 110, 0.85), 0 0 22px rgba(255, 190, 80, 0.45), 0 2px 3px rgba(0, 0, 0, 0.7); }
+  43%, 45.5% { color: rgba(255, 236, 170, 0.25); text-shadow: none; }
+  46%, 47.5% { color: rgba(255, 244, 205, 0.95); text-shadow: 0 0 10px rgba(255, 220, 130, 0.95), 0 0 28px rgba(255, 190, 80, 0.55), 0 2px 4px rgba(0, 0, 0, 0.7); } }
 @media (prefers-reduced-motion: reduce) { .side { animation: none; } }
-.founder-photo { display: none; }
+.founder-photo { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 18px; margin: 0 0 24px auto; }
 .photo-box { padding: 0; border: 0; background: transparent; max-width: min(92vw, 460px); max-height: 92vh; overflow: visible; }
 .photo-box::backdrop { background: rgba(0, 0, 0, 0.8); }
 .photo-box img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; border-radius: 18px; }
 .photo-x { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0;
-  background: #fff; color: #0a0a0c; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; }
+  background: #16181d; color: #e8e8ea; border: 1px solid rgba(255, 255, 255, 0.18); font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; }
 .song { position: fixed; right: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); z-index: 60;
   border-radius: 12px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 @media (max-width: 640px) { .pfp { width: 84px; height: 84px; } .founder-head { gap: 16px; } }
