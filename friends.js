@@ -11,7 +11,16 @@
   const ctx = canvas.getContext("2d");
   const dot = box.querySelector("[data-fdot]");
   const labels = [...box.querySelectorAll("[data-fplace]")];
-  const setPlace = (name) => labels.forEach((el) => { el.textContent = name; });
+  const dist = box.querySelector("[data-fdist]");
+  const setPlace = (name) => {
+    labels.forEach((el) => { el.textContent = name; });
+    // Find My shows how far each person is: great-circle distance from Davis (where the friends are).
+    const a = stops[0], b = stops.find((p) => p.name === name);
+    if (dist && b) {
+      const d = 6371 * Math.acos(Math.min(1, Math.sin(a.lat) * Math.sin(b.lat) + Math.cos(a.lat) * Math.cos(b.lat) * Math.cos(b.lon - a.lon)));
+      dist.textContent = d < 1 ? "with you" : Math.round(d).toLocaleString("en-US") + " km";
+    }
+  };
   // The app switcher: Find My, Snap Map, Life360, Google Maps (the same trip, each app's look).
   const tabs = [...document.querySelectorAll(".fapps [data-skin]")];
   tabs.forEach((tab) => tab.addEventListener("click", () => {
@@ -148,6 +157,13 @@
     drag = { x: e.clientX, y: e.clientY };
     heldUntil = performance.now() + 4000;
   });
+  // Scrolling over the globe turns it (4 Dec: up and down scrolled the page instead).
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    lon0 += e.deltaX * 0.004;
+    lat0 = Math.max(-70 * rad, Math.min(70 * rad, lat0 - e.deltaY * 0.004));
+    heldUntil = performance.now() + 4000;
+  }, { passive: false });
   const letGo = () => { drag = null; };
   canvas.addEventListener("pointerup", letGo);
   canvas.addEventListener("pointercancel", letGo);

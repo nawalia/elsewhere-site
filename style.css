@@ -607,7 +607,7 @@ h2 .soft { font-weight: 400; }
 /* The globe (4 Dec): replaces the flat card. Space behind it, drag to spin, the dot follows each frame. */
 .fmap { aspect-ratio: 16 / 9; background: radial-gradient(120% 90% at 50% 40%, #0c1730 0%, #060912 55%, #020306 100%); }
 .fmap .fcity { display: none; }
-.fglobe { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.fglobe { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .fglobe:active { cursor: grabbing; }
 .fmap .fdot { transition: opacity 0.3s; pointer-events: none; }
 @media (max-width: 640px) { .fmap { aspect-ratio: 1 / 1; } }
@@ -618,43 +618,79 @@ h2 .soft { font-weight: 400; }
   background: transparent; color: var(--ink-2, #c9c9c9); border: 1px solid rgba(255, 255, 255, 0.16); }
 .fapps button[aria-selected="true"] { background: #fff; color: #0a0a0c; border-color: #fff; }
 .fmap { margin-top: 16px; }
-.fpanel { position: absolute; display: none; z-index: 3; font-size: 13px; color: #fff; }
+.fpanel { position: absolute; display: none; z-index: 3; font-size: 13px; color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; }
 .skin-findmy .p-findmy, .skin-snap .p-snap, .skin-life .p-life, .skin-gmaps .p-gmaps { display: block; }
-.fp-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600;
-  color: #fff; background: linear-gradient(160deg, #6f86ff, #4f69f2); }
+.fp-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600;
+  font-style: normal; color: #fff; background: linear-gradient(160deg, #8e9bb0, #5b6577); }
 .fp-av.b { background: linear-gradient(160deg, #f6a35b, #e0703a); }
 .fp-av.c { background: linear-gradient(160deg, #7fd4a8, #3fa978); }
-.fp-av.d { background: linear-gradient(160deg, #d58cff, #a24fe0); }
-.fp-row, .fp-card { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+.fp-row, .fp-card { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
 .fp-who { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.fp-who b { font-weight: 600; }
 .fp-who small, .fp-when { color: rgba(255, 255, 255, 0.55); font-size: 12px; }
 .fp-row + .fp-row { border-top: 1px solid rgba(255, 255, 255, 0.08); }
-/* Find My: a dark glass sheet on the left, the plain avatar pin */
-.p-findmy { left: 16px; top: 16px; width: 250px; padding: 12px 14px; border-radius: 18px;
-  background: rgba(28, 28, 32, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-.fp-tabs { display: flex; gap: 12px; font-size: 12px; color: rgba(255, 255, 255, 0.5); padding-bottom: 8px; }
-.fp-tabs b { color: #fff; }
+
+/* Find My (Mac/iPad sidebar): segmented tabs, big title, time and distance on the right; the pin is the avatar */
+.p-findmy { left: 14px; top: 14px; width: 262px; padding: 10px 14px 6px; border-radius: 14px;
+  background: rgba(30, 30, 32, 0.82); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.08); }
+.fm-seg { display: flex; padding: 2px; border-radius: 8px; background: rgba(118, 118, 128, 0.24); font-size: 12px; }
+.fm-seg > * { flex: 1; text-align: center; padding: 3px 0; border-radius: 6px; color: rgba(255, 255, 255, 0.85); font-weight: 500; }
+.fm-seg b { background: rgba(99, 99, 102, 0.9); font-weight: 600; }
+.fm-title { font-size: 20px; font-weight: 700; margin: 10px 0 2px; }
+.fm-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.fm-right small { color: rgba(255, 255, 255, 0.5); font-size: 11px; }
 .skin-findmy .ftag { display: none; }
-/* Snap Map: a white name bubble, a yellow ring, the friends tray at the bottom */
-.p-snap { left: 50%; bottom: 16px; transform: translateX(-50%); }
-.fp-tray { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); }
-.fp-tray .fp-av { width: 28px; height: 28px; font-size: 12px; } .fp-tray small { color: #0a0a0c; font-weight: 600; margin-left: 6px; }
-.p-snap .fp-bubble { display: none; }
-.skin-snap .fface { border-color: #fffc00; } .skin-snap .ftag { background: #fff; color: #0a0a0c; font-weight: 600; }
-/* Life360: purple circle picker on top, a light people sheet */
-.p-life { right: 16px; top: 16px; width: 270px; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); color: #1d1238; }
+.skin-findmy .fface { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.2); }
+.skin-findmy .fface::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -6px; border: 6px solid transparent;
+  border-top-color: #fff; border-bottom: 0; }
+.fface { position: relative; }
+
+/* Snap Map: round profile, search pill and gear on top; three buttons at the bottom; name under the avatar */
+.p-snap { inset: 12px; pointer-events: none; }
+.sn-top { display: flex; align-items: center; gap: 8px; }
+.sn-me { width: 34px; height: 34px; border: 2px solid #fffc00; }
+.sn-search { flex: 0 1 220px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: #8a8a8e; font-weight: 600; }
+.sn-gear { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.95); color: #333; font-size: 16px; }
+.sn-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; }
+.sn-bottom > span { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 78px; padding: 8px 0 6px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95); color: #111; font-weight: 700; font-size: 11px; }
+.sn-bottom .fp-av, .sn-ic { width: 30px; height: 30px; font-size: 13px; }
+.sn-ic { display: grid; place-items: center; border-radius: 50%; background: #e9e9ee; color: #111; font-style: normal; }
+.skin-snap .fface { border-color: #fffc00; } .skin-snap .ftag { background: #fff; color: #111; font-weight: 700; }
+
+/* Life360: purple top bar with the circle picker; white People sheet; purple pin */
+.p-life { left: 12px; right: 12px; top: 12px; bottom: 12px; pointer-events: none; color: #2a2350; }
+.lf-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 14px;
+  background: linear-gradient(90deg, #8a5cf6, #6c3fe0); color: #fff; }
+.lf-circle { font-weight: 700; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
+.lf-ic { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.lf-sheet { position: absolute; right: 0; bottom: 0; width: 290px; padding: 10px 14px; border-radius: 16px; background: #fff; }
+.lf-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
 .p-life .fp-who small, .p-life .fp-when { color: #6b6585; } .p-life .fp-row + .fp-row { border-top-color: #ece8f5; }
-.fp-circle { display: inline-block; margin-bottom: 4px; padding: 6px 12px; border-radius: 999px; background: #7b4fe0; color: #fff; font-weight: 600; }
+.p-life .fp-av { box-shadow: 0 0 0 2px #7b4fe0; }
 .skin-life .fface { background: #7b4fe0; } .skin-life .ftag { background: #7b4fe0; color: #fff; }
-/* Google Maps: a white card at the bottom, the avatar with a blue ring */
-.p-gmaps { left: 16px; right: 16px; bottom: 16px; }
-.fp-card { padding: 12px 14px; border-radius: 16px; background: #fff; color: #202124; }
-.fp-card small { color: #5f6368; }
+
+/* Google Maps: search bar on top, the sharing card at the bottom, blue ring on the avatar */
+.p-gmaps { left: 12px; right: 12px; top: 12px; bottom: 12px; pointer-events: none; color: #202124;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
+.gm-search { display: flex; align-items: center; justify-content: space-between; max-width: 360px; padding: 6px 6px 6px 18px;
+  border-radius: 999px; background: #fff; color: #5f6368; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.gm-search .fp-av { width: 30px; height: 30px; font-size: 13px; }
+.gm-card { position: absolute; left: 0; right: 0; bottom: 0; max-width: 420px; margin: 0 auto; padding: 4px 16px 14px; border-radius: 18px; background: #fff; }
+.gm-card .fp-card { padding: 10px 0 4px; } .gm-card small { color: #5f6368; }
+.gm-note { font-size: 12px; color: #5f6368; margin: 0 0 10px 46px; }
+.gm-btns { display: flex; gap: 8px; }
+.gm-btns span { padding: 7px 14px; border-radius: 999px; border: 1px solid #dadce0; color: #1a73e8; font-weight: 500; }
+.gm-btns .gm-primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
 .skin-gmaps .fface { border-color: #1a73e8; } .skin-gmaps .ftag { background: #fff; color: #202124; }
 .fnote { position: absolute; right: 14px; bottom: 8px; margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.35); z-index: 2; }
-.skin-gmaps .fnote, .skin-snap .fnote { bottom: auto; top: 10px; }
+.skin-gmaps .fnote, .skin-snap .fnote { bottom: auto; top: 54px; } .skin-life .fnote { bottom: auto; top: 62px; }
 @media (max-width: 640px) {
-  .p-findmy { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 46%; overflow: hidden; }
-  .p-life { left: 12px; right: 12px; width: auto; }
+  .p-findmy { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; }
+  .p-findmy .fp-row:nth-child(n+5) { display: none; }
+  .lf-sheet { left: 0; width: auto; }
+  .sn-bottom > span { width: 64px; }
   .fapps button { font-size: 13px; padding: 7px 12px; }
 }
