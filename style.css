@@ -74,7 +74,7 @@ nav a:hover { color: var(--ink); }
 h1 { font-size: clamp(56px, 8vw, 132px); line-height: 0.86; letter-spacing: -0.06em; font-weight: 600; margin: 22px 0 30px; }
 h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; white-space: nowrap; }
 h1 .line > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
-h1 .soft { color: var(--ink-3); }
+h1 .soft { color: inherit; } /* one colour: the grey second line read as a template */
 .ready h1 .line > span { transform: none; }
 .ready h1 .line:nth-child(2) > span { transition-delay: 0.12s; }
 
@@ -139,13 +139,13 @@ h1 .soft { color: var(--ink-3); }
 .city .status .dot.wait { background: #f5b942; animation: none; }
 .city .status b { color: var(--ink); font-weight: 600; }
 .city .status .coords { font: 400 13px var(--mono); }
-.city .say { font-size: clamp(40px, 5.6vw, 88px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 600; margin: 0; }
-.city .say span { color: var(--ink-3); }
+.city .say { max-width: 16ch; font-size: clamp(40px, 5.6vw, 88px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 600; margin: 0; }
+.city .say span { color: inherit; }
 
 /* Sections ------------------------------------------------------------ */
 main.after section { padding: clamp(96px, 12vw, 168px) 0; border-top: 1px solid var(--line); }
 h2 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; margin: 18px 0 28px; }
-h2 .soft { color: var(--ink-3); }
+h2 .soft { color: inherit; }
 h3 { font-size: 21px; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.02em; }
 .sub { color: var(--ink-2); font-size: clamp(18px, 1.5vw, 21px); margin: 0 0 56px; max-width: 36em; font-weight: 400; }
 
@@ -539,3 +539,23 @@ h2 .soft { font-weight: 400; }
 .facts li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-2); }
 .facts b { color: var(--ink); font-weight: 600; }
 .intro h1 .line { padding-bottom: 0.07em; }
+
+/* What your friends see: one dot hopping between places on a plain dark card */
+.fmap { position: relative; margin-top: 34px; aspect-ratio: 2.8 / 1; border-radius: 24px; background: #101217;
+  border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+.fcity { position: absolute; transform: translate(-50%, -50%); padding-top: 12px; font-size: 12px; color: var(--ink-3);
+  letter-spacing: 0.02em; white-space: nowrap; }
+.fcity::before { content: ""; position: absolute; left: 50%; top: 0; width: 5px; height: 5px; margin-left: -2.5px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
+.fdot { position: absolute; left: 14%; top: 28%; transform: translate(-50%, -100%); display: flex; flex-direction: column;
+  align-items: center; gap: 6px; transition: left 1.1s cubic-bezier(.6, 0, .2, 1), top 1.1s cubic-bezier(.6, 0, .2, 1); z-index: 2; }
+.fface { width: 46px; height: 46px; border-radius: 50%; background: #4f69f2; color: #fff; font-weight: 600; font-size: 19px;
+  display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.ftag { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #0a0a0c;
+  white-space: nowrap; }
+@media (max-width: 640px) { .fmap { aspect-ratio: 1.4 / 1; } .fcity { font-size: 10px; } .fface { width: 36px; height: 36px; font-size: 15px; } }
+.fcity { transition: opacity 0.4s; } .fcity.here { opacity: 0; }
+.farc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.farc path { fill: none; stroke: #4f69f2; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0;
+  animation: farc 2.4s ease-out forwards; }
+@keyframes farc { 0% { opacity: 0; } 20% { opacity: 0.9; } 100% { opacity: 0; } }
