@@ -123,8 +123,14 @@
 <section class="friends">
   <div class="wrap">
     <h2 class="reveal">What your friends see.</h2>
-    <p class="sub reveal">Find My, and every app that shows where you are, sees the place you pick. Not where you are.</p>
-    <div class="fmap reveal" data-fmap aria-label="A spinning globe, day and night moving across it, where one person's dot flies from Davis to Paris, Tokyo and New York. Drag to spin it.">
+    <p class="sub reveal">Your partner, your friends, the group chat. Whatever app they check, they see the place you pick.</p>
+    <div class="fapps reveal" role="tablist" aria-label="See it in">
+      <button type="button" role="tab" data-skin="findmy" aria-selected="true">Find My</button>
+      <button type="button" role="tab" data-skin="snap" aria-selected="false">Snap Map</button>
+      <button type="button" role="tab" data-skin="life" aria-selected="false">Life360</button>
+      <button type="button" role="tab" data-skin="gmaps" aria-selected="false">Google Maps</button>
+    </div>
+    <div class="fmap skin-findmy reveal" data-fmap aria-label="A spinning globe, day and night moving across it, where one person's dot flies from Davis to Paris, Tokyo and New York. Drag to spin it.">
       <span class="fcity" data-city="Davis" data-ll="38.54,-121.74">Davis</span>
       <span class="fcity" data-city="Paris" data-ll="48.86,2.29">Paris</span>
       <span class="fcity" data-city="Tokyo" data-ll="35.66,139.75">Tokyo</span>
@@ -134,7 +140,27 @@
       <span class="fcity" data-city="Mumbai" data-ll="19.08,72.88">Mumbai</span>
       <span class="fcity" data-city="Cape Town" data-ll="-33.92,18.42">Cape Town</span>
       <span class="fcity" data-city="Mexico City" data-ll="19.43,-99.13">Mexico City</span>
-      <div class="fdot" data-fdot><span class="fface">N</span><span class="ftag"><b>Nimit</b> <span data-fplace>Davis</span> · now</span></div>
+      <div class="fdot" data-fdot><span class="fface">N</span><span class="ftag"><b>Nimit</b> <span data-fplace>Davis</span></span></div>
+      <!-- Look-alike panels, one per app. Illustrations in each app's style: no logos. -->
+      <div class="fpanel p-findmy">
+        <div class="fp-tabs"><b>People</b><span>Devices</span><span>Items</span><span>Me</span></div>
+        <div class="fp-row"><span class="fp-av">N</span><span class="fp-who"><b>Nimit</b><small data-fplace>Davis</small></span><small class="fp-when">Now</small></div>
+        <div class="fp-row"><span class="fp-av b">S</span><span class="fp-who"><b>Sam</b><small>Davis</small></span><small class="fp-when">2 min ago</small></div>
+        <div class="fp-row"><span class="fp-av c">A</span><span class="fp-who"><b>Ava</b><small>Sacramento</small></span><small class="fp-when">6 min ago</small></div>
+      </div>
+      <div class="fpanel p-snap">
+        <div class="fp-bubble"><b>Nimit</b><small><span data-fplace>Davis</span> · just now</small></div>
+        <div class="fp-tray"><span class="fp-av">N</span><span class="fp-av b">S</span><span class="fp-av c">A</span><span class="fp-av d">J</span><small>Friends</small></div>
+      </div>
+      <div class="fpanel p-life">
+        <div class="fp-circle">Roommates ▾</div>
+        <div class="fp-row"><span class="fp-av">N</span><span class="fp-who"><b>Nimit</b><small>At <span data-fplace>Davis</span> · since a minute ago</small></span><small class="fp-when">81%</small></div>
+        <div class="fp-row"><span class="fp-av b">S</span><span class="fp-who"><b>Sam</b><small>At Home · since 9:12 pm</small></span><small class="fp-when">64%</small></div>
+      </div>
+      <div class="fpanel p-gmaps">
+        <div class="fp-card"><span class="fp-av">N</span><span class="fp-who"><b>Nimit is sharing location with you</b><small><span data-fplace>Davis</span> · Updated just now</small></span></div>
+      </div>
+      <p class="fnote">Illustration in each app's style.</p>
     </div>
   </div>
 </section>

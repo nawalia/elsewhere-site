@@ -10,7 +10,14 @@
   box.prepend(canvas);
   const ctx = canvas.getContext("2d");
   const dot = box.querySelector("[data-fdot]");
-  const label = box.querySelector("[data-fplace]");
+  const labels = [...box.querySelectorAll("[data-fplace]")];
+  const setPlace = (name) => labels.forEach((el) => { el.textContent = name; });
+  // The app switcher: Find My, Snap Map, Life360, Google Maps (the same trip, each app's look).
+  const tabs = [...document.querySelectorAll(".fapps [data-skin]")];
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    box.className = box.className.replace(/\bskin-\w+/, "skin-" + tab.dataset.skin);
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+  }));
   const rad = Math.PI / 180;
   const stops = [...box.querySelectorAll("[data-city]")].map((el) => {
     const [lat, lon] = el.dataset.ll.split(",").map(Number);
@@ -124,7 +131,7 @@
   // The trip: hop to the next place every few seconds, flying for 1.4 s.
   let from = stops[0], to = stops[0], leftAt = 0;
   const FLY = 1400, STAY = 2400;
-  label.textContent = to.name;
+  setPlace(to.name);
   const next = (now) => {
     from = to;
     to = stops[(stops.indexOf(to) + 1) % stops.length];
@@ -204,7 +211,7 @@
     const at = project(here.lat, here.lon);
     dot.style.opacity = at ? "1" : "0";
     if (at) { dot.style.left = at[0] / dpr + "px"; dot.style.top = at[1] / dpr + "px"; }
-    if (flying >= 1 && label.textContent !== to.name) label.textContent = to.name;
+    if (flying >= 1 && labels[0].textContent !== to.name) setPlace(to.name);
     if (!still && now - leftAt > FLY + STAY) next(now);
   };
 
