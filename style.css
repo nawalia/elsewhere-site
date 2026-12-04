@@ -559,3 +559,20 @@ h2 .soft { font-weight: 400; }
 .farc path { fill: none; stroke: #4f69f2; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0;
   animation: farc 2.4s ease-out forwards; }
 @keyframes farc { 0% { opacity: 0; } 20% { opacity: 0.9; } 100% { opacity: 0; } }
+
+/* The beta list's one-button consent pop-up */
+.consent { max-width: 380px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; background: #15171c; color: inherit;
+  padding: 22px 22px 18px; }
+.consent::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+.consent p { margin: 0 0 16px; line-height: 1.45; color: var(--ink-2, #c9c9c9); }
+.consent b { color: #fff; }
+.consent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.consent-x { background: none; border: 0; color: var(--ink-3, #888); font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+
+/* The globe (4 Dec): replaces the flat card. Space behind it, drag to spin, the dot follows each frame. */
+.fmap { aspect-ratio: 16 / 9; background: radial-gradient(120% 90% at 50% 40%, #0c1730 0%, #060912 55%, #020306 100%); }
+.fmap .fcity { display: none; }
+.fglobe { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.fglobe:active { cursor: grabbing; }
+.fmap .fdot { transition: opacity 0.3s; pointer-events: none; }
+@media (max-width: 640px) { .fmap { aspect-ratio: 1 / 1; } }

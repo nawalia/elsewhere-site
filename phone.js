@@ -299,7 +299,9 @@
   try {
     // Elsewhere's own backend (worker/ in the app repo). Plain text, so no extra preflight request.
     const API = "https://elsewhere-api.elsewheres.workers.dev";
-    const count = (path) => fetch(API + "/v1/visit", {
+    // Only the real site counts: previews on a computer (localhost) were showing up as visits (4 Dec).
+    const real = /(^|\.)elsewheres\.live$/.test(location.hostname);
+    const count = (path) => real && fetch(API + "/v1/visit", {
       method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ path: path.slice(0, 200), referrer }),
     }).catch(() => {});

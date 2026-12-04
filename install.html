@@ -94,6 +94,15 @@
       <label class="optin"><input type="checkbox" name="future"> Also tell me when Nimit makes something new. Rarely, and you can say stop any time.</label>
     </form>
     <p class="join-msg" id="join-msg" aria-live="polite"></p>
+    <dialog class="consent" id="consent">
+      <form method="dialog">
+        <p><b>Get Elsewhere updates?</b><br>A short email about once a week, and the day you can install. Unsubscribe any time.</p>
+        <div class="consent-row">
+          <button class="btn blue" value="yes">Yes, subscribe</button>
+          <button class="consent-x" value="close" aria-label="Close">&times;</button>
+        </div>
+      </form>
+    </dialog>
   </div>
 </section>
 
@@ -208,6 +217,12 @@ document.getElementById("join").addEventListener("submit", async (event) => {
     msg.textContent = tries >= 3 ? "You're already on the list." : "Please try again.";
     return;
   }
+  // A small pop-up asks for the yes; closing it sends nothing.
+  const dialog = document.getElementById("consent");
+  dialog.returnValue = "";
+  dialog.showModal();
+  const answer = await new Promise((done) => dialog.addEventListener("close", () => done(dialog.returnValue), { once: true }));
+  if (answer !== "yes") { msg.textContent = "Not added. Press the button again whenever you like."; return; }
   const letters = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   const pick = new Uint32Array(6); crypto.getRandomValues(pick);
   const ticket = "EW-" + [...pick].map((n) => letters[n % letters.length]).join("");
@@ -218,11 +233,11 @@ document.getElementById("join").addEventListener("submit", async (event) => {
     const res = await fetch("https://elsewhere-api.elsewheres.workers.dev/v1/tickets", {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ ticket, secret: crypto.randomUUID(), email, message: "Beta list: please tell me when I can install Elsewhere." + (form.future.checked ? " Also future projects: yes." : "") }),
+      body: JSON.stringify({ ticket, secret: crypto.randomUUID(), email, message: "Beta list: please tell me when I can install Elsewhere." + (form.future.checked ? " Also future projects: yes." : "") + " Subscribed to updates: yes, " + new Date().toISOString().slice(0, 10) + "." }),
     });
     if (!res.ok) throw new Error(res.status);
     localStorage.setItem("elsewhere-list", String(tries + 1));
-    msg.textContent = "You're on the list. You'll hear the day you can install.";
+    msg.textContent = "You're subscribed. First update this week.";
     form.reset();
   } catch {
     msg.textContent = "That didn't go through. Try again, or write to support@elsewheres.live.";
