@@ -699,3 +699,7 @@ h2 .soft { font-weight: 400; }
 .realphone { width: min(300px, 70vw); aspect-ratio: 540 / 1168; margin: 0 auto; padding: 9px; border-radius: 46px; background: #0b0b0d;
   box-shadow: 0 0 0 1.5px #2a2b30, 0 40px 90px rgba(0, 0, 0, 0.55); }
 .realphone video { width: 100%; height: 100%; display: block; border-radius: 37px; object-fit: cover; background: #111; }
+
+/* 4 Dec design review: the small spaced-out all-caps labels read as a template; the music pill covered text on phones */
+.label { display: none; }
+@media (max-width: 640px) { .music { left: auto; right: 12px; bottom: 12px; height: 34px; } .music-toggle span:not(:first-child) { display: none; } }
