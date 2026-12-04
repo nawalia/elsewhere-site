@@ -97,8 +97,12 @@
     if (!audio.paused) ramp(target(), 0.08);
   });
   // Videos and the checkout bring their own sound.
-  document.addEventListener("play", (e) => { if (e.target.tagName === "VIDEO") { held = true; pause(); } }, true);
-  document.addEventListener("pause", (e) => { if (e.target.tagName === "VIDEO") { held = false; play(); } }, true);
+  // A video with sound pauses the music. The hero recording plays muted on a loop, so muted videos don't count
+  // (4 Dec: it was holding the music off the whole time).
+  document.addEventListener("play", (e) => { if (e.target.tagName === "VIDEO" && !e.target.muted) { held = true; pause(); } }, true);
+  document.addEventListener("pause", (e) => { if (e.target.tagName === "VIDEO" && !e.target.muted) { held = false; play(); } }, true);
+  // The founder's song (founder.js) pauses the music the same way.
+  document.addEventListener("elsewhere-hold", () => { held = true; pause(); });
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest("[data-polar-checkout]")) { held = true; pause(); }
   }, true);

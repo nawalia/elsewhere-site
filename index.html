@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://elsewhere-api.elsewheres.workers.dev https://polar.sh https://*.polar.sh; frame-src https://polar.sh https://*.polar.sh; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://elsewhere-api.elsewheres.workers.dev https://polar.sh https://*.polar.sh; frame-src https://polar.sh https://*.polar.sh https://open.spotify.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elsewhere: the location changer for iPhone</title>
@@ -34,9 +34,9 @@
     </a>
     <nav>
       <a href="/uses" class="hide-small">Uses</a>
-      <a href="/pricing" data-section="price" class="hide-small">Price</a>
-      <a href="/#founder" data-section="founder" class="hide-small">Founder</a>
-      <a href="/install">Install</a>
+      <a href="/pricing" class="hide-small">Price</a>
+      <a href="/#founder" class="hide-small">Founder</a>
+      <a href="/help" class="hide-small">Help</a>
       <a class="btn small blue" href="/install">Get it</a>
     </nav>
   </div>
@@ -292,7 +292,15 @@
     <p class="label reveal">Who makes it</p>
     <div class="founder">
       <div class="reveal">
-        <p class="quote">Elsewhere is made by one person. No company behind it, no outsourced support.</p>
+        <div class="founder-head">
+          <button class="pfp" type="button" data-pfp aria-label="Open Nimit's photo and play his song">
+            <img src="/nimit-pfp.jpg" width="640" height="640" alt="Nimit">
+          </button>
+          <div>
+            <p class="quote">Elsewhere is made by <span class="one">ONE</span> UC Davis student.</p>
+            <p class="side">maybe with some help from side characters (friends)</p>
+          </div>
+        </div>
         <p>I'm Nimit. I'm from India, and I'm a Computer Science and Engineering freshman at UC Davis.
         I love dogs. I hit the gym sometimes, and I love bed rotting and scrolling just as much. I've
         been surfing exactly once and I'm hooked. I used to play a lot of sports; now I mostly stay in
@@ -306,7 +314,6 @@
         </div>
       </div>
       <div class="reveal d1">
-        <img class="founder-photo" src="/nimit.jpg" width="720" height="900" alt="Nimit, who makes Elsewhere" loading="lazy">
       <div class="ledger">
         <div><span>Founder</span><b>Nimit, solo</b></div>
         <div><span>Based</span><b>Davis, California</b></div>
@@ -332,6 +339,11 @@
   </div>
 </section>
 
+<dialog class="photo-box" data-photo-box>
+  <form method="dialog"><button class="photo-x" aria-label="Close">&times;</button></form>
+  <img src="/nimit-full.jpg" width="1284" height="2282" alt="Nimit at night by a fence covered in padlocks" loading="lazy">
+</dialog>
+<div class="song" data-song hidden><div id="song-player"></div></div>
 </main>
 
 <footer>
@@ -356,6 +368,7 @@
 <script src="/map.js" defer></script>
 <script src="/land.js" defer></script>
 <script src="/friends.js" defer></script>
+<script src="/founder.js" defer></script>
 <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" integrity="sha384-e96p3bMSNUJbavzl83jvbh/LCSQfSkbXCpnzovVeJvZR7Cs9PJEEIlJnmC3khotO" crossorigin="anonymous"></script>
 </body>
 </html>
