@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://elsewhere-api.elsewheres.workers.dev https://polar.sh https://*.polar.sh; frame-src https://polar.sh https://*.polar.sh; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What broke along the way. Elsewhere</title>
+<meta name="description" content="What did not work while building Elsewhere, and what finally did.">
+<link rel="canonical" href="https://elsewheres.live/story">
+<link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Elsewhere. Be anywhere. Stay put.">
+<meta property="og:description" content="Pick a place on the map. Your iPhone reports it to Find My and every other app, and stays there.">
+<meta property="og:url" content="https://elsewheres.live/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://elsewheres.live/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><div class="loader-word"><span style="--i:0">E</span><span style="--i:1">l</span><span style="--i:2">s</span><span style="--i:3">e</span><span style="--i:4">w</span><span style="--i:5">h</span><span style="--i:6">e</span><span style="--i:7">r</span><span style="--i:8">e</span><svg class="loader-pin" viewBox="0 0 26 34"><path d="M13 34C13 34 0 20 0 12.5A13 13 0 0 1 26 12.5C26 20 13 34 13 34Z" fill="#4f69f2"/><circle cx="13" cy="12.5" r="5" fill="#0a0a0c"/></svg></div></div>
+<script>if (sessionStorage.getItem("seenIntro") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-loader");</script>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="mark"><svg viewBox="156 126 88 132" aria-hidden="true"><path d="M200,252 C200,252 164,196 164,170 A36,36 0 1 1 236,170 C236,196 200,252 200,252 Z" fill="#fff"/><circle cx="200" cy="168" r="13" fill="#4f69f2"/></svg></span>
+      Elsewhere
+    </a>
+    <nav>
+      <a href="/uses" class="hide-small">Uses</a>
+      <a href="/pricing" data-section="price" class="hide-small">Price</a>
+      <a href="/#founder" data-section="founder" class="hide-small">Founder</a>
+      <a href="/install">Install</a>
+      <a class="btn small blue" href="/install">Get it</a>
+    </nav>
+  </div>
+</header>
+
+<main class="after page-top">
+<!-- What broke -->
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Tried on my own iPhone.<br><span class="soft">A lot.</span></h2>
+    <p class="sub reveal">Plenty didn't work before something did. Here's the short version.</p>
+    <div class="tried">
+      <div class="reveal"><span class="verdict no">Didn't work</span><h3>Talking to iOS directly</h3><p>Wi-Fi, mobile data, the cable link, the phone's own loopback. iOS turned down every one.</p></div>
+      <div class="reveal"><span class="verdict no">Didn't work</span><h3>A VPN from iOS's own settings</h3><p>The phone sent the connection to itself and dropped it, because both ends looked the same.</p></div>
+      <div class="reveal"><span class="verdict no">Didn't work</span><h3>A VPN on a free Apple account</h3><p>Apple doesn't hand out that permission for free. The paid account does, and that version is ready.</p></div>
+      <div class="reveal"><span class="verdict yes">Works</span><h3>A loopback tunnel</h3><p>The connection gets turned back into the phone. It connects in under a third of a second.</p></div>
+      <div class="reveal"><span class="verdict yes">Works</span><h3>The iPhone pairing with itself</h3><p>On iOS 27 the phone pairs from Settings, no Mac needed for that step.</p></div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Elsewhere.</p>
+    <div class="links">
+      <a href="/uses">Uses</a>
+      <a href="/install">Install</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/help">Help</a><a href="/changelog">Changelog</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refunds">Refunds</a>
+      <a href="mailto:support@elsewheres.live">Contact</a>
+    </div>
+    <p>Built by Nimit. Not affiliated with Apple. iPhone, Find My and iOS are trademarks of Apple Inc. Nothing on this site is an offer to sell securities.</p>
+  </div>
+</footer>
+
+<script src="/phone.js" defer></script>
+<script src="/sound.js" defer></script>
+<script src="/map.js" defer></script>
+<script src="/land.js" defer></script>
+<script src="/friends.js" defer></script>
+<script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" integrity="sha384-e96p3bMSNUJbavzl83jvbh/LCSQfSkbXCpnzovVeJvZR7Cs9PJEEIlJnmC3khotO" crossorigin="anonymous"></script>
+</body>
+</html>

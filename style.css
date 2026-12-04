@@ -703,3 +703,11 @@ h2 .soft { font-weight: 400; }
 /* 4 Dec design review: the small spaced-out all-caps labels read as a template; the music pill covered text on phones */
 .label { display: none; }
 @media (max-width: 640px) { .music { left: auto; right: 12px; bottom: 12px; height: 34px; } .music-toggle span:not(:first-child) { display: none; } }
+
+/* 4 Dec: the founder's photo, and pages that start without the hero */
+.founder-photo { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 18px; margin-bottom: 22px; }
+.page-top { padding-top: 90px; }
+.more-links p { color: var(--ink-3); font-size: 15px; }
+.more-links a { color: var(--ink); }
+.only-phone { display: none; }
+@media (max-width: 640px) { .only-phone { display: inline-flex; } }
