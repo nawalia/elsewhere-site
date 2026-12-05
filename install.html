@@ -49,9 +49,9 @@
         <h3>Straight from Safari</h3>
         <p>No Mac, no other apps, nothing else to download. Open this page on your iPhone, register it once, then install. Signed for a year; Elsewhere turns its own connection on by itself.</p>
         <a class="btn blue" href="https://elsewhere-api.elsewheres.workers.dev/register-device">1. Register this iPhone</a>
-        <p class="checksum">Safari downloads a small profile: open Settings &gt; Profile Downloaded &gt; Install. It only tells us this iPhone's ID so Apple lets Elsewhere run on it. We add it within a day.</p>
-        <a class="btn ghost" href="itms-services://?action=download-manifest&amp;url=https://elsewheres.live/download/manifest.plist">2. Install Elsewhere</a>
-        <p class="checksum" id="registered-note" hidden>Registered. Come back within a day and tap Install; until your iPhone is added, iOS says it can't install.</p>
+        <p class="checksum">Safari downloads a small profile: open Settings &gt; Profile Downloaded &gt; Install. It only tells us this iPhone's ID so Apple lets Elsewhere run on it. You're brought back here, and it's ready in a few minutes.</p>
+        <a class="btn ghost" id="install-btn" href="itms-services://?action=download-manifest&amp;url=https://elsewheres.live/download/manifest.plist">2. Install Elsewhere</a>
+        <p class="ready-note" id="registered-note" hidden>Getting Elsewhere ready for your iPhone. Keep this page open: the Install button turns green by itself in a few minutes.</p>
       </div>
       <div class="choice">
         <p class="label"><b>Mac</b> &nbsp;/&nbsp; if you'd rather</p>
@@ -249,6 +249,27 @@ document.getElementById("join").addEventListener("submit", async (event) => {
   }
 });
 </script>
-<script>if (new URLSearchParams(location.search).get("registered")) { const n = document.getElementById("registered-note"); if (n) { n.hidden = false; n.scrollIntoView({ block: "center" }); } }</script>
+<script>
+// After registering: wait for this iPhone's install to be ready, then light up the Install button (Nimit, 5 Dec:
+// "WE NEED THEM TO BE ABLE TO INSTANTLY GET ACCESS").
+(() => {
+  const ticket = new URLSearchParams(location.search).get("registered");
+  const note = document.getElementById("registered-note"), btn = document.getElementById("install-btn");
+  if (!ticket || !note || !btn) return;
+  note.hidden = false; note.scrollIntoView({ block: "center" });
+  const ask = async () => {
+    try {
+      const r = await fetch("https://elsewhere-api.elsewheres.workers.dev/v1/install-status?t=" + encodeURIComponent(ticket));
+      if ((await r.json()).ready) {
+        note.textContent = "Ready. Tap Install, then Install again on the iPhone's prompt.";
+        btn.classList.remove("ghost"); btn.classList.add("ready");
+        return;
+      }
+    } catch {}
+    setTimeout(ask, 10000);
+  };
+  ask();
+})();
+</script>
 </body>
 </html>
