@@ -41,32 +41,47 @@ header {
 header.solid, body.page header { background: rgba(10, 10, 12, 0.78); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border-bottom-color: var(--line); }
 header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; }
-/* The wordmark (Nimit, 4 Dec: "a moving animated ELSEWHERE ... something like New Balance's logo"): heavy italic
-   capitals cut by horizontal lines, with speed lines trailing to the left. It sweeps in once, then the lines keep
-   running slowly, and a light passes through it now and then. */
-.wordmark { position: relative; display: inline-flex; align-items: center; height: 26px; padding-left: 30px; }
-.wordmark .word { position: relative; font-weight: 700; font-size: 23px; letter-spacing: 0.01em; line-height: 1;
-  transform: skewX(-14deg); color: transparent;
-  background: linear-gradient(100deg, transparent 0 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%) no-repeat,
-    repeating-linear-gradient(to bottom, #fff 0 2.7px, transparent 2.7px 4px);
-  background-size: 300% 100%, 100% 100%; background-position: 160% 0, 0 1px;
-  -webkit-background-clip: text; background-clip: text;
-  animation: word-in 0.9s cubic-bezier(.2, .9, .2, 1) both, word-shine 6s 1.2s ease-in-out infinite; }
-.wordmark .streaks { position: absolute; left: 0; top: 50%; width: 40px; height: 17px; transform: translateY(-50%) skewX(-14deg);
+/* The wordmark (Nimit, 4 Dec: "a moving animated ELSEWHERE ... like New Balance's logo"; then "the animation sucks,
+   too many lines cut through it"). Solid heavy italic capitals; three speed lines that cut into the first letters
+   and trail off to the left. It whips in from the left and settles; every few seconds it bursts forward (the lines
+   shoot out, the word leans and lunges, a light runs through it); hovering fires the burst. */
+.wordmark { position: relative; display: inline-flex; align-items: center; height: 26px; padding-left: 34px; }
+.wordmark .word { position: relative; display: inline-block; font-weight: 700; font-size: 23px; letter-spacing: 0.01em;
+  line-height: 1; color: transparent; transform: skewX(-14deg); transform-origin: left center;
+  background: linear-gradient(100deg, #fff 0 42%, #cfe0ff 50%, #fff 58% 100%); background-size: 320% 100%;
+  background-position: 100% 0; -webkit-background-clip: text; background-clip: text;
+  animation: wm-in 1s cubic-bezier(.16, 1, .3, 1) both, wm-burst 6.5s 2s cubic-bezier(.3, .7, .2, 1) infinite; }
+/* The cuts: three thin bars in the page colour across the first letters, longest on top. */
+.wordmark .word::after { content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 62%; pointer-events: none;
   background:
-    repeating-linear-gradient(to right, transparent 0 9px, #fff 9px 30px, transparent 30px 44px) 0 1px / 100% 2.7px no-repeat,
-    repeating-linear-gradient(to right, transparent 0 16px, #fff 16px 34px, transparent 34px 52px) 0 5px / 100% 2.7px no-repeat,
-    repeating-linear-gradient(to right, transparent 0 6px, #fff 6px 28px, transparent 28px 38px) 0 9px / 100% 2.7px no-repeat,
-    repeating-linear-gradient(to right, transparent 0 12px, #fff 12px 26px, transparent 26px 48px) 0 13px / 100% 2.7px no-repeat;
-  -webkit-mask: linear-gradient(to right, transparent, #000 80%); mask: linear-gradient(to right, transparent, #000 80%);
-  animation: streaks-in 0.9s cubic-bezier(.2, .9, .2, 1) both, streaks-run 1.1s 0.9s linear infinite; }
-@keyframes word-in { from { opacity: 0; transform: translateX(-26px) skewX(-14deg); filter: blur(3px); } to { opacity: 1; transform: skewX(-14deg); filter: none; } }
-@keyframes word-shine { 0%, 70% { background-position: 160% 0, 0 1px; } 100% { background-position: -60% 0, 0 1px; } }
-@keyframes streaks-in { from { width: 0; opacity: 0; } to { width: 40px; opacity: 1; } }
-@keyframes streaks-run { from { background-position: 0 1px, 0 5px, 0 9px, 0 13px; } to { background-position: 44px 1px, 52px 5px, 38px 9px, 48px 13px; } }
-.brand:hover .streaks { animation-duration: 0.9s, 0.5s; }
+    linear-gradient(var(--bg, #0a0a0c), var(--bg, #0a0a0c)) 0 31% / 100% 2px no-repeat,
+    linear-gradient(var(--bg, #0a0a0c), var(--bg, #0a0a0c)) 0 52% / 66% 2px no-repeat,
+    linear-gradient(var(--bg, #0a0a0c), var(--bg, #0a0a0c)) 0 73% / 36% 2px no-repeat; }
+/* The trails: the same three lines outside the word, fading to the left, at the same heights. */
+.wordmark .streaks { position: absolute; left: 0; top: 50%; width: 36px; height: 23px; transform: translateY(-50%) skewX(-14deg);
+  transform-origin: right center; pointer-events: none;
+  background:
+    linear-gradient(to left, #fff, rgba(255, 255, 255, 0)) 100% 31% / 100% 2px no-repeat,
+    linear-gradient(to left, #fff, rgba(255, 255, 255, 0)) 100% 52% / 72% 2px no-repeat,
+    linear-gradient(to left, #fff, rgba(255, 255, 255, 0)) 100% 73% / 46% 2px no-repeat;
+  animation: streaks-in 1s cubic-bezier(.16, 1, .3, 1) both, streaks-burst 6.5s 2s cubic-bezier(.3, .7, .2, 1) infinite; }
+@keyframes wm-in { 0% { opacity: 0; transform: translateX(-46px) skewX(-26deg); filter: blur(5px); }
+  55% { opacity: 1; transform: translateX(5px) skewX(-8deg); filter: blur(0); }
+  100% { transform: translateX(0) skewX(-14deg); } }
+@keyframes streaks-in { 0% { opacity: 0; transform: translateY(-50%) skewX(-14deg) translateX(-40px) scaleX(3.2); }
+  55% { opacity: 1; transform: translateY(-50%) skewX(-14deg) translateX(5px) scaleX(2); }
+  100% { transform: translateY(-50%) skewX(-14deg) scaleX(1); } }
+@keyframes wm-burst { 0%, 80% { transform: translateX(0) skewX(-14deg); background-position: 100% 0; }
+  86% { transform: translateX(4px) skewX(-22deg); }
+  92% { transform: translateX(-1px) skewX(-12deg); background-position: 0 0; }
+  100% { transform: translateX(0) skewX(-14deg); background-position: 0 0; } }
+@keyframes streaks-burst { 0%, 80% { transform: translateY(-50%) skewX(-14deg) scaleX(1); opacity: 1; }
+  86% { transform: translateY(-50%) skewX(-22deg) translateX(4px) scaleX(2.6); opacity: 1; }
+  93% { transform: translateY(-50%) skewX(-12deg) scaleX(0.85); }
+  100% { transform: translateY(-50%) skewX(-14deg) scaleX(1); } }
+.brand:hover .word, .brand:hover .streaks { animation-duration: 1s, 0.9s; animation-delay: 0s, 0s; }
 @media (prefers-reduced-motion: reduce) { .wordmark .word, .wordmark .streaks { animation: none; } }
-@media (max-width: 640px) { .wordmark .word { font-size: 20px; } .wordmark { padding-left: 24px; } .wordmark .streaks { width: 30px; } }
+@media (max-width: 640px) { .wordmark .word { font-size: 20px; } .wordmark { padding-left: 28px; } .wordmark .streaks { width: 30px; } }
 .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; }
 .brand .mark svg { width: 13px; height: 20px; }
 nav { margin-left: auto; display: flex; gap: 26px; align-items: center; }
