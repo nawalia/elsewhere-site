@@ -560,6 +560,9 @@ h2 .soft { font-weight: 400; }
 .chooser .more { margin: 6px 0 0; font-size: 14px; color: var(--ink-3); }
 
 /* The plain facts under the home page's first paragraph. */
+/* 4 Dec: the five bold-label bullets read as AI ("it just looks ai"); now one spec line and plain sentences. */
+.spec-line { margin: 22px 0 0; font: 500 12px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.plain { margin: 8px 0 0; max-width: 34em; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 .facts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; max-width: 36em; }
 .facts li { color: var(--ink-2); font-weight: 400; font-size: 15px; line-height: 1.4; padding-left: 18px; position: relative; }
 .facts li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-2); }
