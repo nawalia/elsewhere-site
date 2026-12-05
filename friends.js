@@ -26,6 +26,7 @@
   tabs.forEach((tab) => tab.addEventListener("click", () => {
     box.className = box.className.replace(/\bskin-\w+/, "skin-" + tab.dataset.skin);
     tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    requestAnimationFrame(() => aim());
   }));
   const rad = Math.PI / 180;
   const stops = [...box.querySelectorAll("[data-city]")].map((el) => {
@@ -66,8 +67,37 @@
     dpr = Math.min(2, devicePixelRatio || 1);
     W = canvas.width = Math.round(box.clientWidth * dpr);
     H = canvas.height = Math.round(box.clientHeight * dpr);
-    R = Math.min(W, H) * 0.43; cx = W / 2; cy = H / 2;
+    aim();
+    R = goal.R; cx = goal.cx; cy = goal.cy;
   };
+  // Nimit, 4 Dec: the globe looked too small and the apps' panels covered it (only Snap Map looked fine). In the
+  // looks with a panel at the bottom it is drawn bigger and higher, filling the map area above the panel; switching
+  // looks glides between the two.
+  const goal = { R: 0, cx: 0, cy: 0 };
+  function aim() {
+    const skin = (box.className.match(/\bskin-(\w+)/) || [])[1];
+    const panel = skin && skin !== "snap" ? box.querySelector(".p-" + skin) : null;
+    goal.R = Math.min(W, H) * 0.43; goal.cx = W / 2; goal.cy = H / 2;
+    if (!panel) return;
+    // The app's biggest block (its sheet, list or card), in canvas pixels.
+    const home = box.getBoundingClientRect();
+    let best = null;
+    for (const el of [panel, ...panel.querySelectorAll(":scope > *")]) {
+      const r = el.getBoundingClientRect();
+      if (el !== panel && (!best || r.width * r.height > best.width * best.height)) best = r;
+    }
+    if (!best || !best.width) best = panel.getBoundingClientRect();
+    const left = (best.left - home.left) * dpr, right = (best.right - home.left) * dpr, top = (best.top - home.top) * dpr;
+    if (right - left > W * 0.6) {  // across the bottom: fill the map above it, running on behind it
+      const free = Math.max(top, H * 0.3);
+      goal.cy = free * 0.56;
+      goal.R = Math.max(W * 0.46, free * 0.62);
+    } else {  // at the side: fill the map beside it
+      const free = W - right;
+      goal.cx = right + free / 2;
+      goal.R = Math.min(free, H) * 0.47;
+    }
+  }
   size();
   addEventListener("resize", size);
 
@@ -169,6 +199,7 @@
   canvas.addEventListener("pointercancel", letGo);
 
   const frame = (now) => {
+    R += (goal.R - R) * 0.12; cx += (goal.cx - cx) * 0.12; cy += (goal.cy - cy) * 0.12;
     const flying = Math.min(1, (now - leftAt) / FLY);
     const ease = flying < 0.5 ? 2 * flying * flying : 1 - Math.pow(-2 * flying + 2, 2) / 2;
     const here = along(from, to, ease);
