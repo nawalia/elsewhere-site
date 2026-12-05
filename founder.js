@@ -1,40 +1,8 @@
-// The founder section: tap the round photo to see it full size, and Nimit's song comes up in Spotify's own
-// player (plays legally). Spotify's scripted player needs eval, which the site's security policy refuses, so
-// this is the plain embed; it starts on its own where the browser allows, otherwise one tap on its play button.
-//
-// Nimit, 4 Dec: "make the music automatically play when they scroll down to my founder page ... something crazy
-// animated". When the section comes into view, his things burst out of the photo (dogs, sports, surfing, the
-// gym, India, bed, a pin). Browsers never let sound start from scrolling alone: the song starts by itself only if
-// the visitor has already tapped or clicked somewhere on the site; otherwise the photo asks for one tap.
+// The founder section: when it comes into view, Nimit's things burst out of the photo (dogs, sports,
+// surfing, the gym, India, bed, a pin). The photo isn't clickable and no song plays.
 (() => {
   const pfp = document.querySelector("[data-pfp]");
-  const box = document.querySelector("[data-photo-box]");
-  const song = document.querySelector("[data-song]");
-  if (!pfp || !box || !song) return;
-  const EMBED = "https://open.spotify.com/embed/track/4ZPdLEztrlZqbJkgHNw54L?utm_source=generator&theme=0&autoplay=1";
-
-  const playSong = () => {
-    if (!song.hidden) return;
-    const f = document.createElement("iframe");
-    f.src = EMBED;
-    f.width = "100%";
-    f.height = "80";
-    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.loading = "eager";
-    f.title = "Nimit's song on Spotify";
-    f.style.border = "0";
-    song.querySelector("#song-player").append(f);
-    song.hidden = false;
-    pfp.classList.remove("ask");
-    document.dispatchEvent(new Event("elsewhere-hold"));
-  };
-
-  pfp.addEventListener("click", () => {
-    box.showModal();
-    playSong();
-  });
-  // Tapping outside the photo closes it; the song stays in the small player.
-  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+  if (!pfp) return;
 
   const THINGS = ["🐶", "🐕", "🏀", "🏄", "🏋️", "🇮🇳", "🛏️", "📍", "🐾", "⚽", "🐶", "📍", "🌊", "💻", "🔥"];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,10 +55,6 @@
     if (done || !entries.some((e) => e.isIntersecting)) return;
     done = true;
     watcher.disconnect();
-    setTimeout(() => {
-      if (!calm) burst();
-      const tapped = navigator.userActivation ? navigator.userActivation.hasBeenActive : false;
-      if (tapped) playSong(); else pfp.classList.add("ask");
-    }, 350);
+    if (!calm) setTimeout(burst, 350);
   }, { threshold: 0.45 }).observe(pfp);
 })();

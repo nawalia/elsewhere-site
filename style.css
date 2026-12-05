@@ -783,9 +783,8 @@ h2 .soft { font-weight: 400; }
 
 /* Founder (4 Dec): round profile picture next to the bio, the ONE in 100-emoji red, a flickering aside */
 .founder-head { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
-.pfp { flex: none; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; overflow: hidden;
+.pfp { flex: none; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 3px #0a0a0c, 0 0 0 5px rgba(255, 255, 255, 0.85); transition: transform 0.25s; }
-.pfp:hover { transform: scale(1.05); }
 .pfp img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* 4 Dec: the founder section bursts into Nimit's things; the photo pops, and asks for a tap when sound can't start */
 .burst-bit { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; line-height: 1; will-change: transform, opacity; }
