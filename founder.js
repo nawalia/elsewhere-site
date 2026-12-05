@@ -3,7 +3,7 @@
 // this is the plain embed; it starts on its own where the browser allows, otherwise one tap on its play button.
 //
 // Nimit, 4 Dec: "make the music automatically play when they scroll down to my founder page ... something crazy
-// animated". When the section comes into view, his things burst out of the photo (dogs, the lion, surfing, the
+// animated". When the section comes into view, his things burst out of the photo (dogs, sports, surfing, the
 // gym, India, bed, a pin). Browsers never let sound start from scrolling alone: the song starts by itself only if
 // the visitor has already tapped or clicked somewhere on the site; otherwise the photo asks for one tap.
 (() => {
@@ -36,7 +36,7 @@
   // Tapping outside the photo closes it; the song stays in the small player.
   box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 
-  const THINGS = ["🐶", "🐕", "🦁", "🏄", "🏋️", "🇮🇳", "🛏️", "📍", "🐾", "🦁", "🐶", "📍", "🌊", "💻", "🔥"];
+  const THINGS = ["🐶", "🐕", "🏀", "🏄", "🏋️", "🇮🇳", "🛏️", "📍", "🐾", "⚽", "🐶", "📍", "🌊", "💻", "🔥"];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const burst = () => {
