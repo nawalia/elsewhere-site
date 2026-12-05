@@ -280,9 +280,26 @@
   const header = document.querySelector("header");
   addEventListener("scroll", () => header && header.classList.toggle("solid", scrollY > 30), { passive: true });
 
+  // Early supporter spots left: 20 in all; the server counts every sale (Polar) and the page follows. If it can't
+  // tell, the page keeps the number it shows. At 0 the deal is closed.
+  const spots = document.querySelectorAll("[data-founder-left]");
+  if (spots.length) {
+    fetch("https://elsewhere-api.elsewheres.workers.dev/v1/founder-spots").then((r) => r.json()).then((d) => {
+      if (typeof d.left !== "number") return;
+      spots.forEach((el) => {
+        el.textContent = d.left;
+        if (d.left > 0) return;
+        el.textContent = "0";
+        const box = el.closest(".supporter");
+        const buy = box && box.querySelector("a.btn");
+        if (buy) { buy.textContent = "Sold out"; buy.removeAttribute("href"); buy.removeAttribute("data-polar-checkout"); buy.classList.add("ghost"); buy.style.pointerEvents = "none"; }
+      });
+    }).catch(() => {});
+  }
+
   // Countdown to the launch, then to the price rise. Real dates only.
   for (const el of document.querySelectorAll("[data-countdown]")) {
-    const launch = new Date("2026-12-25T00:00:00-08:00"), rise = new Date("2027-02-01T00:00:00-08:00");
+    const launch = new Date("2026-12-05T00:00:00-08:00"), rise = new Date("2027-02-01T00:00:00-08:00");
     const tick = () => {
       const now = new Date();
       const [target, what] = now < launch ? [launch, "until launch"] : now < rise ? [rise, "until prices go up"] : [null, ""];
