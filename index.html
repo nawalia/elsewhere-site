@@ -35,7 +35,6 @@
     <nav>
       <a href="/uses" class="hide-small">Uses</a>
       <a href="/pricing" data-section="price" class="hide-small">Price</a>
-      <a href="/#founder" data-section="founder" class="hide-small">Founder</a>
       <a href="/install">Install</a>
       <a class="btn small blue" href="/pricing" data-section="price">Get it</a>
     </nav>
@@ -46,12 +45,12 @@
 <section class="intro">
   <div class="wrap">
     <div>
-      <p class="label fade"><b>Elsewhere</b> &nbsp;/&nbsp; an app for iPhone</p>
+      <p class="label fade"><b>Elsewhere</b> &nbsp;/&nbsp; Location changer for iPhone</p>
       <h1><span class="line"><span>Be anywhere.</span></span><span class="line"><span class="soft">Stay put.</span></span></h1>
       <p class="lede fade d1">Pick a place on the map and your iPhone is there. Find My, Maps, the weather,
       every app on the phone sees it, and it stays until you change it. Installed once from a Mac, then used on the iPhone itself. No jailbreak.</p>
       <div class="cta-row fade d2">
-        <a class="btn" href="/install">Download Elsewhere <span class="arrow">&rarr;</span></a>
+        <a class="btn" href="/pricing" data-section="price">Get Elsewhere <span class="arrow">&rarr;</span></a>
         <a class="btn ghost" href="/uses">What people use it for</a>
       </div>
       <p class="fine fade d3">Free while in beta. <span class="count" data-countdown></span></p>
@@ -63,20 +62,23 @@
           <div class="screen">
             <canvas></canvas>
             <div class="island"></div>
-            <div class="sbar"><span>9:41</span><span>5G</span></div>
+            <div class="sbar"><span>9:41</span><span class="sbar-r"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
             <div class="app-top">
-              <div class="app-search">Search or paste coordinates</div>
+              <div class="app-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Search or paste coordinates</div>
               <div class="app-status"><span class="dot"></span><div><b>Using your real location</b><small></small></div></div>
             </div>
+            <div class="app-ctrl"><span class="ctrl-3d">3D</span><span class="ctrl-loc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2L2 7.2l5.3 1.5L8.8 14z" fill="currentColor"/></svg></span></div>
+            <div class="app-compass">N</div>
             <div class="tap-hint">Tap anywhere on the map</div>
             <div class="app-sheet">
-              <div class="seg"><span class="on">Spot</span><span>Route</span></div>
-              <div class="app-coords">Tap the map to pick a place</div>
+              <div class="sheet-grab"></div>
+              <div class="seg"><span class="on">Spot</span><span>Route</span><span>Joystick</span></div>
+              <div class="app-card"><span class="app-card-label">Selected spot</span><div class="app-coords">Tap the map to pick a place</div></div>
               <button class="app-btn" type="button">Set</button>
             </div>
           </div>
         </div>
-        <p class="under-phone">This is a working demo. Tap the map.</p>
+       
       </div>
     </div>
   </div>
@@ -89,43 +91,90 @@
     <div class="shade"></div>
     <div class="hud">
       <div class="status"><span class="dot"></span><b>Connected</b><span class="coords">38.54490, -121.74050</span></div>
-      <p class="say">It jumps there.<br>Or it drives there.<br><span>Then it stays.</span></p>
+      <p class="say">Change your location,<br><span>in an instant.</span></p>
     </div>
   </div>
 </div>
 
 <main class="after">
 
-
-<!-- Elsewhere, right now -->
-<section class="rightnow">
+<!-- Find My, on a globe -->
+<section class="findmy" id="globe">
   <div class="wrap">
-    <p class="label reveal">Elsewhere, right now</p>
-    <h2 class="reveal"><span data-here>It's late where you are.</span><br><span class="soft">Where would you rather be?</span></h2>
-    <div class="places reveal" data-places>
-      <button type="button" data-tz="Asia/Tokyo" data-ll="35.65858,139.74543" data-name="Tokyo">Tokyo <time></time></button>
-      <button type="button" data-tz="Europe/Paris" data-ll="48.85837,2.29448" data-name="Paris">Paris <time></time></button>
-      <button type="button" data-tz="America/New_York" data-ll="40.75800,-73.98552" data-name="New York">New York <time></time></button>
-      <button type="button" data-tz="Atlantic/Reykjavik" data-ll="64.14660,-21.94260" data-name="Reykjavík">Reykjavík <time></time></button>
-      <button type="button" data-tz="Africa/Johannesburg" data-ll="-33.92490,18.42410" data-name="Cape Town">Cape Town <time></time></button>
-      <button type="button" data-tz="Antarctica/McMurdo" data-ll="-77.84677,166.67621" data-name="McMurdo, Antarctica">Antarctica <time></time></button>
+
+    <h2 class="reveal">Be anywhere.<br><span class="soft">Don't move a muscle.</span></h2>
+    <p class="sub reveal">This is you and your family on the map. Switch between the apps people share their location in, and watch yourself jump across the world in each one.</p>
+    <div class="fm-apps reveal" role="tablist" aria-label="Which app's map">
+      <button type="button" role="tab" data-look="findmy" class="on" aria-selected="true">Find My</button>
+      <button type="button" role="tab" data-look="snap" aria-selected="false">Snap Map</button>
+      <button type="button" role="tab" data-look="life" aria-selected="false">Life360</button>
+      <button type="button" role="tab" data-look="google" aria-selected="false">Google Maps</button>
     </div>
-    <p class="fine reveal">Tap one and the iPhone flies there. Your clock never leaves this page.</p>
+    <div class="fm reveal" data-look="findmy">
+      <div class="fm-globe">
+        <canvas aria-label="A globe showing you and your family moving, drawn the way location-sharing apps draw people. Drag to spin it, tap to move yourself."></canvas>
+        <p class="fm-hint"></p>
+      </div>
+      <div class="fm-sheet" aria-live="polite">
+        <div class="fm-grab"></div>
+        <div class="fm-head"><b>People</b><span class="fm-live"><i></i>Live</span></div>
+        <ul class="fm-people"></ul>
+        <p class="fm-go-label">Send yourself to</p>
+        <div class="fm-go"></div>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- 8. Price -->
+<section id="price">
+  <div class="wrap">
+    <p class="label reveal"></p>
+    <h2 class="reveal">7 Day Free Trial<br><span class="soft">No credit card required</span></h2>
+    <p class="sub reveal">Every plan starts with a 7 day free trial inside the app, no card needed, so you know it works on your iPhone before you pay anything. No ads, ever.</p>
+
+    <div class="supporter reveal">
+      <div>
+        <p class="label"><b>Founders edition</b> &nbsp;/&nbsp; first 20 people only</p>
+        <div class="big">$19.99 <span style="font-size:0.4em;color:var(--ink-3);letter-spacing:-0.02em">lifetime</span></div>
+        <p>Everything, forever, for half the price.</p>
+      </div>
+      <a class="btn blue" href="https://buy.polar.sh/polar_cl_mGgvTOJkTlASKaRNgVCj4fItgFw7t5w8UaeTP4J34Kl" data-polar-checkout data-polar-checkout-theme="dark">Become one <span class="arrow">&rarr;</span></a>
+    </div>
+
+    <div class="plans">
+      <div class="plan reveal"><h3>Day pass</h3><div class="price">$1.99</div><p class="per">24 hours, no subscription</p>
+        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_JBkeLIo9dsUvRfbaETOjuaFZak9Wh8Ses6uoy2k2jun" data-polar-checkout data-polar-checkout-theme="dark">Buy a day</a><p class="later">Launch price. Then $2.99.</p></div>
+      <div class="plan reveal d1"><h3>Monthly</h3><div class="price">$4.99</div><p class="per">cancel any time</p>
+        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_pMV4YDcMoU2xE7yN5cBsaX2fchmczBIRXEHKj2oNoFS" data-polar-checkout data-polar-checkout-theme="dark">Start monthly</a><p class="later">Launch price. Then $6.99.</p></div>
+      <div class="plan pick reveal d2"><span class="tag">Save 50%</span><h3>Yearly</h3><div class="price">$29.99</div><p class="per">about $2.50 a month</p>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_v20ux34LTlICNBrhknl8Gr4pKnVMfmvoXho6A4LFCIg" data-polar-checkout data-polar-checkout-theme="dark">Start yearly</a><p class="later">Launch price. Then $44.99.</p></div>
+      <div class="plan reveal d3"><h3>Lifetime</h3><div class="price">$39.99</div><p class="per">pay once, every update</p>
+        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_XgtRckbNIRt8bMgqiltxsKzOz7bhcZQz6Wuxm1V85PC" data-polar-checkout data-polar-checkout-theme="dark">Buy lifetime</a><p class="later">Launch price. Then $59.99.</p></div>
+    </div>
+
+    <div class="safe">
+      <div class="reveal"><b>You stay on this site</b>The checkout opens right here, on top of this page. You are not sent anywhere else.</div>
+      <div class="reveal d1"><b>Polar takes the payment</b>Polar is a payment company that sells software for thousands of makers. They are the seller on your receipt and handle tax and refunds. Elsewhere never sees your card.</div>
+      <div class="reveal d2"><b>Your key arrives at once</b>A licence key on the next screen and by email. Paste it into Elsewhere. Lifetime is refundable for 14 days if it doesn't work on your iPhone.</div>
+    </div>
+  </div>
+</section>
+
+
 
 <!-- 3. The idea -->
 <section>
   <div class="wrap idea">
     <div>
-      <p class="label reveal">The idea</p>
+      <p class="label reveal"></p>
       <h2 class="reveal">Your phone,<br><span class="soft">your location.</span></h2>
     </div>
     <ol>
-      <li class="reveal"><span><b>Every iPhone already has the tool.</b> Apple builds location simulation into iOS so developers can test apps in other places. It normally needs a Mac and a cable. Elsewhere drives it from the iPhone itself.</span></li>
-      <li class="reveal d1"><span><b>iOS forgets a simulated place the moment the connection closes.</b> So Elsewhere keeps the connection open, sets the place again whenever it slips, and tells you if it ever can't.</span></li>
-      <li class="reveal d2"><span><b>Exact means exact.</b> The coordinates you picked, to the metre. Nothing added to make it look natural, no drifting, no snapping back.</span></li>
-      <li class="reveal d3"><span><b>We never receive the places you set.</b> No account, no tracking, no ads.</span></li>
+      <li class="reveal"><span><b>Built into all iPhones by default.</b> Apple builds location simulation into iOS so developers can test apps in other places. It normally needs a Mac and a cable. Elsewhere drives it from the iPhone itself.</span></li>
+      <li class="reveal d1"><span><b>Keeping the connection open.</b>  Elsewhere keeps the iOS connection open, sets the place again whenever it slips, and tells you if it ever can't.</span></li>
+      <li class="reveal d2"><span><b>Don't just appear there.</b> Drive, walk or cycle to your destination. Don't snap back or forth, or jump around.</span></li>
+      <li class="reveal d3"><span><b>No account, no tracking, no ads.</b>  We never receive the places you set, your location data or your movements.</span></li>
     </ol>
   </div>
 </section>
@@ -134,7 +183,7 @@
 <!-- How it works -->
 <section>
   <div class="wrap">
-    <p class="label reveal">How it works</p>
+    <p class="label reveal"></p>
     <h2 class="reveal">From your thumb<br><span class="soft">to every app.</span></h2>
     <div class="rule reveal"><span>Elsewhere</span><span>Every app</span></div>
     <div class="blueprint reveal">
@@ -144,122 +193,49 @@
       <div class="node"><span class="label">04</span><h3>Core Location</h3><p>iOS now reports that place as where the phone is.</p></div>
       <div class="node apps"><span class="label">05</span><span>Find My</span><span>Maps</span><span>Weather</span><span>Every app</span></div>
     </div>
-    <figure class="film tall reveal">
-      <video controls playsinline preload="none" poster="/videos/how-it-works.jpg" width="1080" height="1920">
-        <source src="/videos/how-it-works.mp4" type="video/mp4">
-      </video>
-      <figcaption>The same thing in 31 seconds. Sound on.</figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- Notes over real ground -->
-<section class="ground" data-ground>
-  <div class="ground-img" style="background-image:url('/aerial-davis.jpg')"></div>
-  <div class="ground-shade"></div>
-  <svg class="ground-pin" viewBox="0 0 260 340" aria-hidden="true"><path d="M110 318C110 318 8 196 8 120A102 102 0 1 1 212 120C212 196 110 318 110 318Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M150 338C150 338 48 216 48 140A102 102 0 1 1 252 140C252 216 150 338 150 338Z" fill="#f4f4f1"/><circle cx="150" cy="138" r="36" fill="#4f69f2"/></svg>
-  <div class="ground-shadow"></div>
-  <div class="wrap notes">
-    <div class="note-item reveal"><span class="note-tag">Note &mdash; 01<br>2026</span><p><sup>1</sup> The place you set is the place every app sees. That exact place, to the metre, until you change it.</p></div>
-    <div class="note-item reveal"><span class="note-tag">Note &mdash; 02<br>2026</span><p><sup>2</sup> Every figure on this site was measured on a real iPhone. Where we have no figure, we make no claim.</p></div>
-    <div class="note-item reveal"><span class="note-tag">Note &mdash; 03<br>2026</span><p><sup>3</sup> We never receive the places you set. No account, no tracking, no ads.</p></div>
-  </div>
-  <p class="ground-credit">Davis, California. Aerial imagery: USGS / USDA NAIP, public domain.</p>
-</section>
-
-<!-- 4. Spec sheet -->
-<section>
+<!-- Route: choose how you get there -->
+<section class="routes" id="route">
   <div class="wrap">
-    <p class="label reveal">Spec sheet</p>
-    <h2 class="reveal">The details.</h2>
-    <dl class="spec reveal">
-      <div><dt>Accuracy</dt><dd>The exact coordinates you choose <span>with nothing added</span></dd></div>
-      <div><dt>Holds</dt><dd>Locked, in your pocket, for hours <span>and reconnects by itself</span></dd></div>
-      <div><dt>Moves</dt><dd>Walk, run, cycle, drive <span>on real roads, with real braking and corners</span></dd></div>
-      <div><dt>Seen by</dt><dd>Find My, Maps, weather, every app <span>that asks iOS where you are</span></dd></div>
-      <div><dt>Needs</dt><dd>iPhone on iOS 17.4 or later <span>and Developer Mode, a switch Apple puts in Settings</span></dd></div>
-      <div><dt>Computer</dt><dd>None after setup <span>on iOS 27 the iPhone even pairs with itself</span></dd></div>
-      <div><dt>Account</dt><dd>None <span>a licence key, good on 2 iPhones</span></dd></div>
-      <div><dt>Data sent</dt><dd>None of your locations <span>and it works offline</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 5. Everything it does -->
-<section id="features">
-  <div class="wrap">
-    <p class="label reveal">Everything it does</p>
-    <h2 class="reveal">One app.<br><span class="soft">Every way to be somewhere else.</span></h2>
-    <div class="groups reveal">
-      <div class="group">
-        <h3>Set a place</h3>
-        <ul>
-          <li><b>Tap, search or paste.</b> Tap the map, search an address, or paste coordinates.</li>
-          <li><b>Satellite and 3D.</b> Tilt the map and switch to satellite to pin the exact doorway.</li>
-          <li><b>Address book.</b> Save places under your own names; set one in two taps.</li>
-          <li><b>Back to real.</b> One tap and you are where you really are.</li>
-        </ul>
+    <p class="label reveal"></p>
+    <h2 class="reveal">Don't just appear.<br><span class="soft">Get there.</span></h2>
+    <p class="sub reveal">Pick where you're going and how you travel. Elsewhere moves your iPhone along real roads at the pace you'd really go, and every app sees you make the trip.</p>
+    <div class="rt reveal">
+      <div class="rt-map">
+        <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="rt-streets"></g>
+          <path class="rt-path" d=""/>
+          <path class="rt-done" d=""/>
+          <g class="rt-start"><circle r="13" fill="rgba(10,132,255,.22)"/><circle r="7" fill="#fff"/><circle r="5" fill="#0a84ff"/></g>
+          <g class="rt-end"><path d="M0 0 L-3 -14 L3 -14Z" fill="#e5e5ea"/><circle cy="-26" r="14" fill="#ff3b30" stroke="#fff" stroke-width="1.5"/><circle cy="-28" r="4.5" fill="#fff"/><rect x="-1" y="-28" width="2" height="9" fill="#fff"/></g>
+          <g class="rt-me"><circle r="20" fill="rgba(79,105,242,.25)"/><circle r="14" fill="#4f69f2" stroke="#fff" stroke-width="2.5"/><g class="rt-icon" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></g></g>
+        </svg>
+        <div class="rt-eta"><span class="rt-eta-mode">Walking</span><b class="rt-eta-state">On the way</b></div>
       </div>
-      <div class="group">
-        <h3>Move</h3>
-        <ul>
-          <li><b>Routes on real roads.</b> Walk, run, cycle or drive between stops.</li>
-          <li><b>Drives like a car.</b> Speeds up, brakes, slows for corners, waits at stops.</li>
-          <li><b>Joystick.</b> Steer by hand; directions follow the way the map is turned.</li>
-          <li><b>Saved routes and GPX.</b> Keep whole trips, or import a GPX file.</li>
-        </ul>
-      </div>
-      <div class="group">
-        <h3>Keep it there</h3>
-        <ul>
-          <li><b>Holds by itself.</b> Reconnects and sets the place again if the connection drops.</li>
-          <li><b>Set again in one tap.</b> After a restart, your last place is waiting.</li>
-          <li><b>Alerts.</b> You hear about it if your location stops being held.</li>
-          <li><b>Confirmed.</b> Elsewhere checks what the phone reports and marks the place confirmed.</li>
-        </ul>
-      </div>
-      <div class="group">
-        <h3>Control it anywhere</h3>
-        <ul>
-          <li><b>Lock screen.</b> See the place and stop it without unlocking.</li>
-          <li><b>Siri and Shortcuts.</b> Set a saved place or go back by voice or automation.</li>
-          <li><b>Ask Nims in the app.</b> Questions answered inside Elsewhere, no email needed.</li>
-          <li><b>Yours.</b> Light or dark, and five app icons.</li>
+      <div class="rt-side">
+        <div class="rt-seg" role="tablist" aria-label="How you get there">
+          <button type="button" role="tab" data-mode="walk" class="on">Walk</button>
+          <button type="button" role="tab" data-mode="cycle">Cycle</button>
+          <button type="button" role="tab" data-mode="drive">Drive</button>
+        </div>
+        <p class="rt-desc">On foot, along real streets, at a walking pace.</p>
+        <ul class="rt-list">
+          <li><b>Real roads.</b> The route follows the map, not a straight line through buildings.</li>
+          <li><b>Stops along the way.</b> Add places in between, in the order you want them.</li>
+          <li><b>Keeps going when the phone is locked.</b> Put it in your pocket mid-trip.</li>
+          <li><b>Saved routes and GPX.</b> Keep a whole trip, or import one from a GPX file.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
-
-
-<!-- Poster -->
-<div class="poster-wrap" data-scroll>
-  <div class="poster">
-    <div class="top"><span>Elsewhere</span><span>25 · 12 · 2026</span></div>
-    <svg class="poster-pin" viewBox="0 0 260 340" aria-hidden="true"><path d="M110 318C110 318 8 196 8 120A102 102 0 1 1 212 120C212 196 110 318 110 318Z" fill="none" stroke="#a9a9a4" stroke-width="2"/><path d="M150 338C150 338 48 216 48 140A102 102 0 1 1 252 140C252 216 150 338 150 338Z" fill="#0a0a0c"/><circle cx="150" cy="138" r="36" fill="#d8d8d3"/></svg>
-    <p class="giant">Exact.<br>Held.<br><span>Yours.</span></p>
-    <div class="foot">
-      <div><b>Exact</b>The coordinates you chose, to the metre.</div>
-      <div><b>Held</b>Kept for hours, reconnected by itself.</div>
-      <div><b>Yours</b>No account. We never receive your places.</div>
-    </div>
-    <table class="catalogue">
-      <thead><tr><th></th><th>Mode</th><th>Speed</th><th>Locked phone</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><svg viewBox="0 0 120 80"><path d="M60 72C60 72 38 46 38 32A22 22 0 1 1 82 32C82 46 60 72 60 72Z" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><circle cx="60" cy="32" r="8" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><ellipse cx="60" cy="74" rx="16" ry="3" fill="none" stroke="#0a0a0c" stroke-width="1"/></svg></td><td>Spot<br><span>01</span></td><td>Still</td><td>Holds</td><td>One exact place, kept until you change it.</td></tr>
-        <tr><td><svg viewBox="0 0 120 80"><path d="M14 66 L14 46 L46 46 L46 24 L78 24 L78 12 L106 12" fill="none" stroke="#0a0a0c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="14" cy="66" r="4" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><circle cx="106" cy="12" r="4" fill="#0a0a0c"/></svg></td><td>Route<br><span>02</span></td><td>1 to 140 km/h</td><td>Keeps moving</td><td>Walk, run, cycle or drive real roads, with braking and corners.</td></tr>
-        <tr><td><svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="30" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><circle cx="72" cy="32" r="10" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><path d="M60 14v6M60 60v6M34 40h6M80 40h6" stroke="#0a0a0c" stroke-width="1.5"/></svg></td><td>Joystick<br><span>03</span></td><td>By hand</td><td>Holds</td><td>Steer the held place, in the direction the map is turned.</td></tr>
-        <tr><td><svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="30" fill="none" stroke="#0a0a0c" stroke-width="1.5"/><path d="M60 22V40L72 48" fill="none" stroke="#0a0a0c" stroke-width="1.5" stroke-linecap="round"/></svg></td><td>Schedule<br><span>04</span></td><td>On time</td><td>Sets itself</td><td>A saved place at a time you choose, on the days you choose.</td></tr>
-      </tbody>
-    </table>
-    <p class="poster-count">01 / 04</p>
-  </div>
-</div>
 
 <!-- 6. Uses -->
 <section>
   <div class="wrap">
-    <p class="label reveal">Uses</p>
+    <p class="label reveal"></p>
     <h2 class="reveal">What it's for.</h2>
     <p class="sub reveal">A developer tool turned into something anyone can use. The full list, simple and technical, is on its own page.</p>
     <div class="uses">
@@ -275,26 +251,10 @@
 </section>
 
 
-<!-- What broke -->
-<section>
-  <div class="wrap">
-    <p class="label reveal">What broke along the way</p>
-    <h2 class="reveal">Tried on my own iPhone.<br><span class="soft">A lot.</span></h2>
-    <p class="sub reveal">Plenty didn't work before something did. Here's the short version.</p>
-    <div class="tried">
-      <div class="reveal"><span class="verdict no">Didn't work</span><h3>Talking to iOS directly</h3><p>Wi-Fi, mobile data, the cable link, the phone's own loopback. iOS turned down every one.</p></div>
-      <div class="reveal"><span class="verdict no">Didn't work</span><h3>A VPN from iOS's own settings</h3><p>The phone sent the connection to itself and dropped it, because both ends looked the same.</p></div>
-      <div class="reveal"><span class="verdict no">Didn't work</span><h3>A VPN on a free Apple account</h3><p>Apple doesn't hand out that permission for free. The paid account does, and that version is ready.</p></div>
-      <div class="reveal"><span class="verdict yes">Works</span><h3>A loopback tunnel</h3><p>The connection gets turned back into the phone. It connects in under a third of a second.</p></div>
-      <div class="reveal"><span class="verdict yes">Works</span><h3>The iPhone pairing with itself</h3><p>On iOS 27 the phone pairs from Settings. No Mac needed, ever.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- 7. Compare -->
 <section id="compare">
   <div class="wrap">
-    <p class="label reveal">Compared</p>
+    <p class="label reveal"></p>
     <h2 class="reveal">Costs less.<br><span class="soft">Asks for nothing.</span></h2>
     <div class="reveal" style="overflow-x:auto">
       <table class="compare">
@@ -307,102 +267,14 @@
         </tbody>
       </table>
     </div>
-    <p class="source reveal">Prices from each product's own site and published reviews, November 2026; they may have changed. Ours are launch prices and rise on 1 February 2027.</p>
-  </div>
-</section>
-
-<!-- 8. Price -->
-<section id="price">
-  <div class="wrap">
-    <p class="label reveal">Price</p>
-    <h2 class="reveal">Free in beta.<br><span class="soft">Launch prices after.</span></h2>
-    <p class="sub reveal">On sale 25 December 2026. Every plan starts with a 7 day free trial inside the app, no card needed, so you know it works on your iPhone before you pay anything. No ads, ever.</p>
-
-    <div class="supporter reveal">
-      <div>
-        <p class="label"><b>Early supporter</b> &nbsp;/&nbsp; first 20 people, beta only</p>
-        <div class="big">$19.99 <span style="font-size:0.4em;color:var(--ink-3);letter-spacing:-0.02em">lifetime</span></div>
-        <p>Everything, forever, for half the lifetime price. When 20 people have it, or the beta ends, it is gone for good.</p>
-      </div>
-      <a class="btn blue" href="https://buy.polar.sh/polar_cl_mGgvTOJkTlASKaRNgVCj4fItgFw7t5w8UaeTP4J34Kl" data-polar-checkout data-polar-checkout-theme="dark">Become one <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="plans">
-      <div class="plan reveal"><h3>Day pass</h3><div class="price">$1.99</div><p class="per">24 hours, no subscription</p>
-        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_JBkeLIo9dsUvRfbaETOjuaFZak9Wh8Ses6uoy2k2jun" data-polar-checkout data-polar-checkout-theme="dark">Buy a day</a><p class="later">Launch price. It goes up to $2.99 on 1 February 2027.</p></div>
-      <div class="plan reveal d1"><h3>Monthly</h3><div class="price">$4.99</div><p class="per">cancel any time</p>
-        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_pMV4YDcMoU2xE7yN5cBsaX2fchmczBIRXEHKj2oNoFS" data-polar-checkout data-polar-checkout-theme="dark">Start monthly</a><p class="later">Launch price. New subscribers pay $6.99 from 1 February 2027.</p></div>
-      <div class="plan pick reveal d2"><span class="tag">Save 50%</span><h3>Yearly</h3><div class="price">$29.99</div><p class="per">about $2.50 a month</p>
-        <a class="btn" href="https://buy.polar.sh/polar_cl_v20ux34LTlICNBrhknl8Gr4pKnVMfmvoXho6A4LFCIg" data-polar-checkout data-polar-checkout-theme="dark">Start yearly</a><p class="later">Launch price. New subscribers pay $44.99 from 1 February 2027.</p></div>
-      <div class="plan reveal d3"><h3>Lifetime</h3><div class="price">$39.99</div><p class="per">pay once, every update</p>
-        <a class="btn ghost" href="https://buy.polar.sh/polar_cl_XgtRckbNIRt8bMgqiltxsKzOz7bhcZQz6Wuxm1V85PC" data-polar-checkout data-polar-checkout-theme="dark">Buy lifetime</a><p class="later">Launch price. It goes up to $59.99 on 1 February 2027.</p></div>
-    </div>
-
-    <div class="safe">
-      <div class="reveal"><b>You stay on this site</b>The checkout opens right here, on top of this page. You are not sent anywhere else.</div>
-      <div class="reveal d1"><b>Polar takes the payment</b>Polar is a payment company that sells software for thousands of makers. They are the seller on your receipt and handle tax and refunds. Elsewhere never sees your card.</div>
-      <div class="reveal d2"><b>Your key arrives at once</b>A licence key on the next screen and by email. Paste it into Elsewhere. Lifetime is refundable for 14 days if it doesn't work on your iPhone.</div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. Coming -->
-<section>
-  <div class="wrap">
-    <p class="label reveal">Coming</p>
-    <h2 class="reveal">What's next.</h2>
-    <div class="soon reveal">
-      <div><h3>No helper app</h3><p>Install straight from this site, with the connection built into Elsewhere.</p></div>
-      <div><h3>Scheduled places</h3><p>Be somewhere at a time you choose, automatically.</p></div>
-      <div><h3>Home Screen widget</h3><p>Your saved places, one tap from the Home Screen.</p></div>
-      <div><h3>Partner deals</h3><p>We are working on discounts with VPN, eSIM and data-removal services for Elsewhere users.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. Founder -->
-<section id="founder">
-  <div class="wrap">
-    <p class="label reveal">Who makes it</p>
-    <div class="founder">
-      <div class="reveal">
-        <p class="quote">Elsewhere is made by one person. No company behind it, no outsourced support.</p>
-        <p>I'm Nimit. I'm from India, and I'm a Computer Science and Engineering freshman at UC Davis.
-        I love dogs. I hit the gym sometimes, and I love bed rotting and scrolling just as much. I've
-        been surfing exactly once and I'm hooked. I used to play a lot of sports; now I mostly stay in
-        and build while everyone else is out partying. Elsewhere is what came out of that.</p>
-        <p class="casual">Want to learn how any of this works, or got something for me? I'm always down to talk.
-        Hit me up about pretty much anything. <a href="mailto:nanimswa@gmail.com">nanimswa@gmail.com</a></p>
-        <div class="aware">
-          <p class="label">Worth your time</p>
-          <a href="https://ssd.eff.org/" target="_blank" rel="noopener">Your location is some of the most personal data you have. The EFF's free guide to protecting it &rarr;</a>
-          <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Right now, people are orbiting Earth at about 28,000 km/h. See exactly where &rarr;</a>
-        </div>
-      </div>
-      <div class="ledger reveal d1">
-        <div><span>Founder</span><b>Nimit, solo</b></div>
-        <div><span>Based</span><b>Davis, California</b></div>
-        <div><span>Engine</span><b>Rust</b></div>
-        <div><span>App</span><b>Swift and SwiftUI</b></div>
-        <div><span>In beta</span><b>Since November 2026</b></div>
-        <div><span>On sale</span><b>25 December 2026</b></div>
-      </div>
-    </div>
-    <div class="invest reveal">
-      <p class="label">Investors and partners</p>
-      <h3>Backing Elsewhere.</h3>
-      <p>People already pay $5 to $13 a month for location tools like this. Elsewhere does the same job
-      for less, on the phone alone, with nothing to sign up for and almost nothing to run. If you would
-      like to talk about investing, partnering or distributing it, write to me.</p>
-      <p style="margin-top:26px"><a class="btn" href="mailto:nanimswa@gmail.com?subject=Elsewhere">Talk to Nimit <span class="arrow">&rarr;</span></a></p>
-    </div>
+    <p class="source reveal">Prices from each product's own site and published reviews, November 2026; they may have changed. Ours are launch prices.</p>
   </div>
 </section>
 
 <!-- 11. Straight answers -->
 <section>
   <div class="wrap">
-    <p class="label reveal">Straight answers</p>
+    <p class="label reveal"></p>
     <h2 class="reveal">What it is not.</h2>
     <details><summary>It is not a VPN</summary><p>Elsewhere changes the location your iPhone reports, not your internet address. Websites can still see roughly where you connect from.</p></details>
     <details><summary>It does not hide that it is simulated</summary><p>iOS marks a simulated location, and Elsewhere does not cover that up. Some apps check.</p></details>
@@ -427,13 +299,16 @@
       <a href="/refunds">Refunds</a>
       <a href="mailto:nanimswa@gmail.com">Contact</a>
     </div>
-    <p>Built by Nimit. Not affiliated with Apple. iPhone, Find My and iOS are trademarks of Apple Inc. Nothing on this site is an offer to sell securities.</p>
+    <p>Built by Nimit. Not affiliated with Apple, Snap, Life360 or Google. iPhone, Find My and iOS are trademarks of Apple Inc.; Snap Map, Life360 and Google Maps are trademarks of their owners, and the maps on this page are our own drawings of their style. Nothing on this site is an offer to sell securities.</p>
   </div>
 </footer>
 
 <script src="/phone.js" defer></script>
 <script src="/sound.js" defer></script>
 <script src="/map.js" defer></script>
+<script src="/globe-land.js" defer></script>
+<script src="/globe.js" defer></script>
+<script src="/route.js" defer></script>
 <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" integrity="sha384-e96p3bMSNUJbavzl83jvbh/LCSQfSkbXCpnzovVeJvZR7Cs9PJEEIlJnmC3khotO" crossorigin="anonymous"></script>
 </body>
 </html>
