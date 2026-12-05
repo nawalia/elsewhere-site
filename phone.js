@@ -18,17 +18,21 @@
 
   let W = 0, H = 0, DPR = 1;
 
-  // An endless city seen from above, like the app's map in dark mode. Every
-  // street and block comes from its own grid position, so the map never ends
-  // and always looks the same in the same place.
-  const STEP = 64;
-  const hash = (a, b) => {
-    let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0;
-    h = Math.imul(h ^ (h >>> 13), 1274126177);
-    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  // The map is real satellite imagery (USGS / USDA NAIP, Davis), like the app's
+  // Apple satellite map. It is mirrored into a 2x2 tile so it repeats without seams.
+  let tile = null;
+  const TILE_SCALE = 0.5;           // the photo at half size; one tile pixel is one map unit
+  const img = new Image();
+  img.onload = () => {
+    const w = Math.round(img.width * TILE_SCALE), h = Math.round(img.height * TILE_SCALE);
+    tile = document.createElement("canvas"); tile.width = w * 2; tile.height = h * 2;
+    const t = tile.getContext("2d");
+    for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      t.setTransform(fx, 0, 0, fy, fx < 0 ? w * 2 : 0, fy < 0 ? h * 2 : 0);
+      t.drawImage(img, 0, 0, w, h);
+    }
   };
-  const colX = (i) => i * STEP + (hash(i, 7) - 0.5) * 22;
-  const rowY = (j) => j * STEP + (hash(11, j) - 0.5) * 22;
+  img.src = "/aerial-davis.jpg";
   function build() {}
 
   // Map units are metres from the user's real spot; shown as coordinates near Davis.
@@ -38,8 +42,7 @@
   let pin = null, pinDrop = 0, ring = 0;
   let phase = "real", since = 0, phaseAt = 0;
   let touched = false;
-  let ORIGIN = { lat: 38.5449, lon: -121.7405 };
-  let placeName = "";
+  const ORIGIN = { lat: 38.5449, lon: -121.7405 };
   const toLL = (p) => (ORIGIN.lat - p.y / 111320).toFixed(5) + ", " + (ORIGIN.lon + p.x / 87120).toFixed(5);
 
   function size() {
@@ -63,33 +66,14 @@
     pin = world; pinDrop = now; ring = 0;
     phase = "setting"; phaseAt = now;
     aim = { x: world.x, y: world.y };
-    show("Setting…", toLL(world), "busy");
+    show("Setting…", "", "busy");
     coordsLine.textContent = toLL(world);
     button.textContent = "Back to real";
     button.classList.add("real");
     hint.classList.add("gone");
   }
 
-  // "Elsewhere, right now": fly to a real place and hold it at its real
-  // coordinates. The map travels there (it is endless), the blue dot of the
-  // real location is left behind, and Antarctica gets an icy map.
-  let palette = "city";
-  window.elsewhereDemo = {
-    goTo(lat, lon, name) {
-      touched = true;
-      hint.classList.add("gone");
-      const far = { x: view.x + 2200 + Math.random() * 600, y: view.y - 1600 - Math.random() * 600 };
-      ORIGIN = { lat: lat + far.y / 111320, lon: lon - far.x / 87120 };
-      placeName = name;
-      palette = lat < -60 ? "ice" : "city";
-      setAt(far, performance.now());
-      const phone = document.querySelector(".iphone");
-      (phone || document.querySelector(".intro")).scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-    },
-  };
-
   function backToReal(now) {
-    placeName = ""; palette = "city"; ORIGIN = { lat: 38.5449, lon: -121.7405 };
     pin = null; phase = "real"; phaseAt = now;
     aim = { x: real.x, y: real.y };
     show("Using your real location", "", null);
@@ -100,87 +84,63 @@
   }
 
   function update(now) {
-    if (phase === "setting" && now - phaseAt > 650) { phase = "applied"; phaseAt = now; since = now; ring = now; show("Applied", "Every app now sees this place", "held"); }
+    if (phase === "setting" && now - phaseAt > 650) { phase = "applied"; phaseAt = now; since = now; ring = now; show("Applied", "", "held"); }
     if (phase === "applied" && now - phaseAt > 1300) { phase = "holding"; }
     if (phase === "holding") {
       const s = Math.floor((now - since) / 1000);
-      show(placeName ? "Holding · " + placeName : "Holding", toLL(pin) + "   " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"), "held");
+      show("Holding · " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"), "", "held");
     }
     const k = Math.hypot(aim.x - view.x, aim.y - view.y) > 600 ? 0.035 : 0.08;
     view.x += (aim.x - view.x) * k;
     view.y += (aim.y - view.y) * k;
   }
 
+  // Apple Maps' red marker, with its label underneath, as the app shows it.
   function drawPin(x, y, s, alpha) {
     ctx.globalAlpha = alpha;
-    ctx.beginPath(); ctx.ellipse(x, y, 9 * s, 3.5 * s, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fill();
-    const r = 13 * s, cy = y - 30 * s;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.bezierCurveTo(x - r * 0.4, y - 12 * s, x - r, cy + r * 0.6, x - r, cy);
-    ctx.arc(x, cy, r, Math.PI, 0);
-    ctx.bezierCurveTo(x + r, cy + r * 0.6, x + r * 0.4, y - 12 * s, x, y);
-    ctx.fillStyle = "#ef4b4b"; ctx.fill();
-    ctx.beginPath(); ctx.arc(x, cy, r * 0.38, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    const r = 13 * s, cy = y - 22 * s;
+    ctx.beginPath(); ctx.ellipse(x, y + 1, 5 * s, 2 * s, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - 1.6 * s, cy + r - 1); ctx.lineTo(x, y); ctx.lineTo(x + 1.6 * s, cy + r - 1); ctx.closePath(); ctx.fillStyle = "#e5e5ea"; ctx.fill();
+    ctx.shadowColor = "rgba(0,0,0,0.4)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+    ctx.beginPath(); ctx.arc(x, cy, r, 0, Math.PI * 2); ctx.fillStyle = "#ff3b30"; ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.stroke();
+    // the pin glyph inside
+    ctx.beginPath(); ctx.arc(x, cy - 2 * s, 4 * s, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.fillRect(x - 1 * s, cy - 2 * s, 2 * s, 8 * s);
+    ctx.font = "600 11px -apple-system, 'SF Pro Text', sans-serif"; ctx.textAlign = "center";
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,0.75)"; ctx.strokeText("Selected", x, y + 15);
+    ctx.fillStyle = "#fff"; ctx.fillText("Selected", x, y + 15);
     ctx.globalAlpha = 1;
   }
 
   function draw(now) {
-    const ice = palette === "ice";
-    ctx.fillStyle = ice ? "#c9d6e2" : "#1b1d22"; ctx.fillRect(0, 0, W, H);
     const Z = 1.4;
-    const left = view.x - W / 2 / Z, right = view.x + W / 2 / Z;
-    const top = view.y - H * 0.46 / Z, bottom = view.y + H * 0.54 / Z;
-    const i0 = Math.floor(left / STEP) - 1, i1 = Math.ceil(right / STEP) + 1;
-    const j0 = Math.floor(top / STEP) - 1, j1 = Math.ceil(bottom / STEP) + 1;
-    const sx = (x) => W / 2 + (x - view.x) * Z, sy = (y) => H * 0.46 + (y - view.y) * Z;
-
-    for (let i = i0; i < i1; i++) {
-      for (let j = j0; j < j1; j++) {
-        const x0 = colX(i), x1 = colX(i + 1), y0 = rowY(j), y1 = rowY(j + 1);
-        const r = hash(i * 31 + 5, j * 17 + 3);
-        if (!ice && r < 0.06) {
-          ctx.fillStyle = "#1f3a2c";
-          ctx.fillRect(sx(x0 + 4), sy(y0 + 4), (x1 - x0 - 8) * Z, (y1 - y0 - 8) * Z);
-          continue;
-        }
-        if (!ice && r > 0.985) {
-          ctx.fillStyle = "#1c2c45";
-          ctx.fillRect(sx(x0 + 4), sy(y0 + 4), (x1 - x0 - 8) * Z, (y1 - y0 - 8) * Z);
-          continue;
-        }
-        if (ice) continue;   // the ice is mostly empty
-        ctx.fillStyle = "#24272e";
-        const n = 1 + Math.floor(hash(i, j * 3 + 1) * 3);
-        for (let k = 0; k < n; k++) {
-          const bx = x0 + 8 + hash(i + k, j) * (x1 - x0 - 30), by = y0 + 8 + hash(i, j + k) * (y1 - y0 - 30);
-          ctx.fillRect(sx(bx), sy(by), (12 + hash(k, i + j) * 16) * Z, (10 + hash(j, k + i) * 14) * Z);
-        }
-      }
-    }
-    ctx.lineCap = "butt";
-    for (let i = i0; i < i1; i++) {
-      const major = ((i % 5) + 5) % 5 === 0;
-      ctx.beginPath(); ctx.moveTo(sx(colX(i)), 0); ctx.lineTo(sx(colX(i)), H);
-      ctx.strokeStyle = ice ? (major ? "#eef3f8" : "rgba(238,243,248,0)") : (major ? "#4a4e5a" : "#353843"); ctx.lineWidth = (major ? 9 : 4) * Z / 1.4; ctx.stroke();
-    }
-    for (let j = j0; j < j1; j++) {
-      const major = ((j % 5) + 5) % 5 === 0;
-      ctx.beginPath(); ctx.moveTo(0, sy(rowY(j))); ctx.lineTo(W, sy(rowY(j)));
-      ctx.strokeStyle = ice ? (major ? "#eef3f8" : "rgba(238,243,248,0)") : (major ? "#4a4e5a" : "#353843"); ctx.lineWidth = (major ? 9 : 4) * Z / 1.4; ctx.stroke();
+    ctx.fillStyle = "#2b3a2c"; ctx.fillRect(0, 0, W, H);
+    if (tile) {
+      const tw = tile.width, th = tile.height;
+      const left = view.x - W / 2 / Z, top = view.y - H * 0.46 / Z;
+      const ox = Math.floor(left / tw) * tw, oy = Math.floor(top / th) * th;
+      for (let x = ox; x < left + W / Z; x += tw)
+        for (let y = oy; y < top + H / Z; y += th)
+          ctx.drawImage(tile, W / 2 + (x - view.x) * Z, H * 0.46 + (y - view.y) * Z, tw * Z, th * Z);
+      // a touch darker, like the hybrid map under labels and controls
+      ctx.fillStyle = "rgba(0, 0, 0, 0.12)"; ctx.fillRect(0, 0, W, H);
     }
 
-    // The real location: the familiar blue dot, greyed while elsewhere.
+    // The real location: Apple's blue dot, greyed while elsewhere.
     const d = toScreen(real);
-    ctx.beginPath(); ctx.arc(d.x, d.y, 16, 0, Math.PI * 2); ctx.fillStyle = "rgba(58, 130, 247, 0.18)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(d.x, d.y, 8, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
-    ctx.beginPath(); ctx.arc(d.x, d.y, 6, 0, Math.PI * 2); ctx.fillStyle = pin ? "#7c8596" : "#3a82f7"; ctx.fill();
+    ctx.beginPath(); ctx.arc(d.x, d.y, 22, 0, Math.PI * 2); ctx.fillStyle = pin ? "rgba(142, 142, 147, 0.18)" : "rgba(10, 132, 255, 0.2)"; ctx.fill();
+    ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 5;
+    ctx.beginPath(); ctx.arc(d.x, d.y, 9, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.beginPath(); ctx.arc(d.x, d.y, 6.5, 0, Math.PI * 2); ctx.fillStyle = pin ? "#8e8e93" : "#0a84ff"; ctx.fill();
 
     if (pin) {
       const p = toScreen(pin);
       if (ring) {
         const age = (now - ring) / 1400;
-        if (age < 1) { ctx.beginPath(); ctx.arc(p.x, p.y, 10 + age * 70, 0, Math.PI * 2); ctx.strokeStyle = `rgba(61, 220, 151, ${1 - age})`; ctx.lineWidth = 2; ctx.stroke(); }
+        if (age < 1) { ctx.beginPath(); ctx.arc(p.x, p.y, 10 + age * 70, 0, Math.PI * 2); ctx.strokeStyle = `rgba(48, 209, 88, ${1 - age})`; ctx.lineWidth = 2; ctx.stroke(); }
       }
       const t = Math.min(1, (now - pinDrop) / 420);
       const bounce = t < 1 ? (1 - t) * (1 - t) * 60 : 0;
@@ -193,7 +153,8 @@
   function tap(clientX, clientY) {
     const r = screen.getBoundingClientRect();
     const sx = clientX - r.left, sy = clientY - r.top;
-    if (sy < H * 0.2 || sy > H * 0.74) return;        // the search bar and sheet aren't map
+    const sheetTop = screen.querySelector(".app-sheet").getBoundingClientRect().top - r.top;
+    if (sy < H * 0.2 || sy > sheetTop - 6) return;    // the search bar and sheet aren't map
     touched = true;
     hint.classList.add("gone");
     setAt(toWorld(sx, sy), performance.now());
@@ -410,37 +371,6 @@
     const target = document.getElementById(location.hash.slice(1));
     if (target) setTimeout(() => target.scrollIntoView(), 50);
     history.replaceState(null, "", location.pathname + location.search);
-  }
-  // The aerial photo settles as it scrolls past.
-  const ground = document.querySelector("[data-ground]");
-  if (ground && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const tick = () => {
-      const r = ground.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-      ground.style.setProperty("--g", p.toFixed(3));
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-})();
-
-// Live local times, from the visitor's own clock only.
-(() => {
-  const box = document.querySelector("[data-places]");
-  if (!box) return;
-  const fmt = (tz) => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).format(new Date());
-  const here = document.querySelector("[data-here]");
-  const tick = () => {
-    if (here) here.textContent = "It's " + fmt(Intl.DateTimeFormat().resolvedOptions().timeZone) + " where you are.";
-    for (const b of box.querySelectorAll("button")) b.querySelector("time").textContent = fmt(b.dataset.tz);
-  };
-  tick(); setInterval(tick, 30000);
-  for (const b of box.querySelectorAll("button")) {
-    b.addEventListener("click", () => {
-      for (const o of box.querySelectorAll("button")) o.classList.toggle("on", o === b);
-      const [lat, lon] = b.dataset.ll.split(",").map(Number);
-      if (window.elsewhereDemo) window.elsewhereDemo.goTo(lat, lon, b.dataset.name);
-    });
   }
 })();
 
