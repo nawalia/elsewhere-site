@@ -258,12 +258,12 @@
     }).catch(() => {});
   }
 
-  // Countdown to the launch, then to the price rise. Real dates only.
+  // Countdown to the price rise on 25 December.
   for (const el of document.querySelectorAll("[data-countdown]")) {
-    const launch = new Date("2026-12-05T00:00:00-08:00"), rise = new Date("2027-02-01T00:00:00-08:00");
+    const rise = new Date("2026-12-25T00:00:00-08:00");
     const tick = () => {
       const now = new Date();
-      const [target, what] = now < launch ? [launch, "until launch"] : now < rise ? [rise, "until prices go up"] : [null, ""];
+      const [target, what] = now < rise ? [rise, "until prices go up"] : [null, ""];
       if (!target) { el.textContent = ""; return; }
       const s = Math.max(0, Math.floor((target - now) / 1000));
       el.textContent = `${Math.floor(s / 86400)}d ${String(Math.floor(s / 3600) % 24).padStart(2, "0")}h ${String(Math.floor(s / 60) % 60).padStart(2, "0")}m ${what}`;
@@ -378,7 +378,7 @@
 // download that doesn't fit them (Nimit, 3 Dec: "three options, on your phone itself, the mac app,
 // and the mac installer for iphone only"). On the Install page itself it just scrolls to them.
 (() => {
-  const links = [...document.querySelectorAll('a[href="/install"]')].filter((a) => !a.closest(".chooser"));
+  const links = [...document.querySelectorAll('a[href="/install"]:not([data-page])')].filter((a) => !a.closest(".chooser"));
   if (!links.length) return;
   const onInstallPage = /^\/install(\.html)?\/?$/.test(location.pathname);
   let sheet;
