@@ -41,20 +41,23 @@
   <div class="wrap">
     <p class="label">Download</p>
     <h1><span class="line"><span>Get Elsewhere.</span></span></h1>
-    <p class="sub">7 days free, no card needed. Three ways to get it: pick the one that fits.</p>
+    <p class="sub">7 days free, no card needed. Install it right from your iPhone: no Mac, no other apps.</p>
 
     <div class="choices" id="choices">
-      <div class="choice">
-        <p class="label"><b>No Mac</b> &nbsp;/&nbsp; soon</p>
-        <h3>On your iPhone</h3>
-        <p>Install straight from Safari on the iPhone, no computer at all. It needs Apple's paid developer account; everything else is built for that day. Join the list below and you will hear when it works.</p>
-        <a class="btn ghost" href="#join">Join the list <span class="arrow">&darr;</span></a>
-      </div>
       <div class="choice best">
-        <p class="label"><b>Mac</b> &nbsp;/&nbsp; recommended</p>
+        <p class="label"><b>iPhone only</b> &nbsp;/&nbsp; recommended</p>
+        <h3>Straight from Safari</h3>
+        <p>No Mac, no other apps, nothing else to download. Open this page on your iPhone, register it once, then install. Signed for a year; Elsewhere turns its own connection on by itself.</p>
+        <a class="btn blue" href="https://elsewhere-api.elsewheres.workers.dev/register-device">1. Register this iPhone</a>
+        <p class="checksum">Safari downloads a small profile: open Settings &gt; Profile Downloaded &gt; Install. It only tells us this iPhone's ID so Apple lets Elsewhere run on it. We add it within a day.</p>
+        <a class="btn ghost" href="itms-services://?action=download-manifest&amp;url=https://elsewheres.live/download/manifest.plist">2. Install Elsewhere</a>
+        <p class="checksum" id="registered-note" hidden>Registered. Come back within a day and tap Install; until your iPhone is added, iOS says it can't install.</p>
+      </div>
+      <div class="choice">
+        <p class="label"><b>Mac</b> &nbsp;/&nbsp; if you'd rather</p>
         <h3>Elsewhere for Mac</h3>
         <p>One app that puts Elsewhere on your iPhone, renews it for another week in one click, offers updates, and sets your iPhone's location from a map on the Mac over the cable, with no LocalDevVPN needed for that.</p>
-        <a class="btn blue" href="/download/Elsewhere-for-Mac.dmg" download>Download Elsewhere for Mac <span class="arrow">&darr;</span></a>
+        <a class="btn ghost" href="/download/Elsewhere-for-Mac.dmg" download>Download Elsewhere for Mac <span class="arrow">&darr;</span></a>
         <p class="checksum">Version 0.2.0, 3 December 2026, Apple silicon<br>SHA-256 <code>6d87c85a7db4af9cdd2cd369deebb4fe2507f0d5ac3731b9fac5de85e660f640</code></p>
       </div>
       <div class="choice">
@@ -246,5 +249,6 @@ document.getElementById("join").addEventListener("submit", async (event) => {
   }
 });
 </script>
+<script>if (new URLSearchParams(location.search).get("registered")) { const n = document.getElementById("registered-note"); if (n) { n.hidden = false; n.scrollIntoView({ block: "center" }); } }</script>
 </body>
 </html>
