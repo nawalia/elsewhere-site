@@ -939,3 +939,7 @@ h2 .soft { font-weight: 400; }
 .ready-note { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
 .btn.ready { background: #34c759; color: #fff; border-color: #34c759; animation: ready-pulse 1.6s ease-in-out infinite; }
 @keyframes ready-pulse { 50% { box-shadow: 0 0 0 8px rgba(52, 199, 89, 0.25); } }
+
+/* Local currency under a dollar price (local-price.js) */
+.local-price { font: 500 13px var(--mono); color: var(--ink-3); letter-spacing: 0.02em; margin: 0 0 6px; }
+.supporter .local-price { margin: -2px 0 8px; }
