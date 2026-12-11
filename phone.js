@@ -393,17 +393,17 @@
       <div class="sheet">
         <div class="top"><h2>How do you want to get it?</h2><button class="close" type="button">Close</button></div>
         <div class="choices">
-          <div class="choice best">
-            <p class="label"><b>iPhone only</b> &nbsp;/&nbsp; recommended</p>
-            <h3>Straight from Safari</h3>
-            <p>No Mac, no other apps. Open the install page on your iPhone, register it once, then install.</p>
-            <a class="btn blue" href="/install#choices">Download from Safari</a>
-          </div>
           <div class="choice">
-            <p class="label"><b>Mac</b> &nbsp;/&nbsp; if you'd rather</p>
+            <p class="label"><b>No Mac</b> &nbsp;/&nbsp; coming soon</p>
+            <h3>On your iPhone</h3>
+            <p>Straight from Safari, no computer. Join the list to hear the day it works.</p>
+            <a class="btn ghost" href="/install#join">Join the list</a>
+          </div>
+          <div class="choice best">
+            <p class="label"><b>Mac</b> &nbsp;/&nbsp; recommended</p>
             <h3>Elsewhere for Mac</h3>
             <p>Installs it on your iPhone, renews it in one click, and sets the location from your Mac.</p>
-            <a class="btn ghost" href="/download/Elsewhere-for-Mac.dmg" download data-count="/event/download-mac-app">Download</a>
+            <a class="btn blue" href="/download/Elsewhere-for-Mac.dmg" download data-count="/event/download-mac-app">Download</a>
           </div>
           <div class="choice">
             <p class="label"><b>Mac</b> &nbsp;/&nbsp; iPhone only</p>

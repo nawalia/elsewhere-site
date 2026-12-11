@@ -8,7 +8,7 @@
 <title>Install Elsewhere on your iPhone</title>
 <meta name="description" content="How to get Elsewhere on your iPhone: where each install route stands, how to join the list, and the four setup steps once it is installed.">
 <link rel="canonical" href="https://elsewheres.live/install">
-<link rel="stylesheet" href="/style.css?v=20261206a">
+<link rel="stylesheet" href="/style.css?v=20261211a">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0a0c">
 <meta property="og:image" content="https://elsewheres.live/og.png">
@@ -41,23 +41,20 @@
   <div class="wrap">
     <p class="label">Download</p>
     <h1><span class="line"><span>Get Elsewhere.</span></span></h1>
-    <p class="sub">7 days free, no card needed. Install it right from your iPhone: no Mac, no other apps.</p>
+    <p class="sub">7 days free, no card needed. Three ways to get it: pick the one that fits.</p>
 
     <div class="choices" id="choices">
-      <div class="choice best">
-        <p class="label"><b>iPhone only</b> &nbsp;/&nbsp; recommended</p>
-        <h3>Straight from Safari</h3>
-        <p>No Mac, no other apps, nothing else to download. Open this page on your iPhone, register it once, then install. Signed for a year; Elsewhere turns its own connection on by itself.</p>
-        <a class="btn blue" href="https://elsewhere-api.elsewheres.workers.dev/register-device">1. Register this iPhone</a>
-        <p class="checksum">Safari downloads a small profile: open Settings &gt; Profile Downloaded &gt; Install. It only tells us this iPhone's ID so Apple lets Elsewhere run on it. You're brought back here, and it's ready in a few minutes.</p>
-        <a class="btn ghost" id="install-btn" href="itms-services://?action=download-manifest&amp;url=https://elsewheres.live/download/manifest.plist">2. Install Elsewhere</a>
-        <p class="ready-note" id="registered-note" hidden>Getting Elsewhere ready for your iPhone. Keep this page open: the Install button turns green by itself in a few minutes.</p>
-      </div>
       <div class="choice">
-        <p class="label"><b>Mac</b> &nbsp;/&nbsp; if you'd rather</p>
+        <p class="label"><b>No Mac</b> &nbsp;/&nbsp; coming soon</p>
+        <h3>On your iPhone</h3>
+        <p>Install straight from Safari on the iPhone, no computer at all. It isn't ready yet. Join the list below and you will hear when it works.</p>
+        <a class="btn ghost" href="#join">Join the list <span class="arrow">&darr;</span></a>
+      </div>
+      <div class="choice best">
+        <p class="label"><b>Mac</b> &nbsp;/&nbsp; recommended</p>
         <h3>Elsewhere for Mac</h3>
         <p>One app that puts Elsewhere on your iPhone, renews it for another week in one click, offers updates, and sets your iPhone's location from a map on the Mac over the cable, with no LocalDevVPN needed for that.</p>
-        <a class="btn ghost" href="/download/Elsewhere-for-Mac.dmg" download>Download Elsewhere for Mac <span class="arrow">&darr;</span></a>
+        <a class="btn blue" href="/download/Elsewhere-for-Mac.dmg" download>Download Elsewhere for Mac <span class="arrow">&darr;</span></a>
         <p class="checksum">Version 0.2.0, 3 December 2026, Apple silicon<br>SHA-256 <code>6d87c85a7db4af9cdd2cd369deebb4fe2507f0d5ac3731b9fac5de85e660f640</code></p>
       </div>
       <div class="choice">
@@ -78,7 +75,7 @@
         <li>Type your Apple ID, password and the code Apple sends, in the app's window.</li>
         <li>If Developer Mode is off, the window shows you how to turn it on and waits while the iPhone restarts. It then pairs Elsewhere with your iPhone by itself: no file to move.</li>
         <li>If the window asks you to: on the iPhone, Settings, General, VPN &amp; Device Management, trust your Apple ID.</li>
-        <li>Only on this Mac route (a copy signed with your own Apple ID can't carry Elsewhere's own connection): get the free <a href="https://apps.apple.com/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. The iPhone-only install above doesn't need it.</li>
+        <li>Only on this Mac route (a copy signed with your own Apple ID can't carry Elsewhere's own connection): get the free <a href="https://apps.apple.com/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store.</li>
         <li>Open Elsewhere and follow Setup.</li>
       </ol>
     </div>
@@ -142,8 +139,8 @@
       <div class="card reveal">
         <p class="label"><b>01</b> &nbsp;Straight from this site</p>
         <h3>iPhone only, nothing else</h3>
-        <div class="progress"><i style="width:100%"></i></div>
-        <p>Live. Register your iPhone, then tap Install in Safari: Elsewhere arrives with its own connection built in, signed for a year. No Mac, no helper app.</p>
+        <div class="progress"><i style="width:35%"></i></div>
+        <p>Coming soon. Tap install in Safari and Elsewhere arrives, with its own connection built in, so no helper app either. It isn't working yet; join the list above to hear the day it does.</p>
       </div>
       <div class="card reveal d1">
         <p class="label"><b>02</b> &nbsp;Windows</p>
@@ -205,7 +202,7 @@
   </div>
 </footer>
 
-<script src="/phone.js?v=20261205d" defer></script>
+<script src="/phone.js?v=20261211a" defer></script>
 <script src="/sound.js?v=20261205b" defer></script>
 <script>
 // The beta list goes to the same inbox as questions asked inside the app.
@@ -248,28 +245,6 @@ document.getElementById("join").addEventListener("submit", async (event) => {
     form.querySelector("button").disabled = false;
   }
 });
-</script>
-<script>
-// After registering: wait for this iPhone's install to be ready, then light up the Install button (Nimit, 5 Dec:
-// "WE NEED THEM TO BE ABLE TO INSTANTLY GET ACCESS").
-(() => {
-  const ticket = new URLSearchParams(location.search).get("registered");
-  const note = document.getElementById("registered-note"), btn = document.getElementById("install-btn");
-  if (!ticket || !note || !btn) return;
-  note.hidden = false; note.scrollIntoView({ block: "center" });
-  const ask = async () => {
-    try {
-      const r = await fetch("https://elsewhere-api.elsewheres.workers.dev/v1/install-status?t=" + encodeURIComponent(ticket));
-      if ((await r.json()).ready) {
-        note.textContent = "Ready. Tap Install, then Install again on the iPhone's prompt.";
-        btn.classList.remove("ghost"); btn.classList.add("ready");
-        return;
-      }
-    } catch {}
-    setTimeout(ask, 10000);
-  };
-  ask();
-})();
 </script>
 </body>
 </html>

@@ -263,7 +263,7 @@ ol.steps p { margin: 0; color: var(--ink-2); font-size: 15px; font-weight: 400; 
 .supporter { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; border: 1px solid var(--blue); border-radius: 24px; padding: clamp(26px, 3vw, 40px); margin-bottom: 16px; background: radial-gradient(700px 260px at 100% 0%, rgba(79, 105, 242, 0.28), transparent 70%), var(--panel); }
 .supporter .big { font-size: clamp(48px, 5vw, 72px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 8px; }
 .supporter p { margin: 0; color: var(--ink-2); font-weight: 400; max-width: 34em; }
-.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .plan { border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; background: var(--panel); }
 .plan.pick { border-color: var(--line-2); }
 .plan .price { font-size: 44px; font-weight: 600; letter-spacing: -0.05em; margin: 10px 0 2px; }
@@ -350,7 +350,7 @@ footer a:hover { color: var(--ink); }
   .intro h1 { font-size: min(clamp(40px, 13.4vw, 84px), 13cqi); }
   .intro { padding-top: 96px; }
   .idea, .founder { grid-template-columns: 1fr; }
-  .plans { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: repeat(3, 1fr); }
   ol.steps { grid-template-columns: repeat(2, 1fr); }
   .uses { grid-template-columns: repeat(2, 1fr); }
   .soon { grid-template-columns: repeat(2, 1fr); }
